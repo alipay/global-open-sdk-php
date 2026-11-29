@@ -2,8 +2,10 @@
 
 namespace Request\notify;
 
+/** Legacy notification entry. Use AlipayCreditNoteResultNotify for the current payload contract. */
 class AlipayCreditNoteNotify extends \Request\notify\AlipayNotify
 {
+    /** Legacy property. Current delivery notify_id belongs to the outer envelope, not the payload. */
     public $notifyId;
     public $creditNoteRequestId;
     public $creditNoteNotificationType;

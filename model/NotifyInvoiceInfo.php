@@ -8,6 +8,7 @@ class NotifyInvoiceInfo
     public $invoiceStatus;
     public $originalAmount;
     public $prePaymentCreditNotesAmount;
+    /** Cumulative non-voided POST_PAYMENT credit note amount, including processing and failed refunds until voided; not the successfully refunded amount. Quoted zero when none. */
     public $postPaymentCreditNotesAmount;
     public $adjustedAmount;
 
