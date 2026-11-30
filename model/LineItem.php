@@ -12,9 +12,10 @@
  * Do not edit the class manually.
  */
 
+
 namespace Model;
 
-use ArrayAccess;
+use \ArrayAccess;
 use Request\AlipayRequest;
 use Model\ModelInterface;
 use Model\ObjectSerializer;
@@ -28,7 +29,7 @@ use Model\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
+class LineItem  implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -49,11 +50,11 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => 'string',
         'invoiceItemId' => 'string',
         'description' => 'string',
-        'quantity' => 'mixed',
-        'direction' => 'string',
+        'quantity' => 'int',
         'unitAmount' => '\request\model\Amount',
         'itemAmount' => '\request\model\Amount',
         'metadata' => 'array<string,string>',
+        'direction' => 'string'
     ];
 
     /**
@@ -69,10 +70,10 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'invoiceItemId' => null,
         'description' => null,
         'quantity' => null,
-        'direction' => null,
         'unitAmount' => null,
         'itemAmount' => null,
         'metadata' => null,
+        'direction' => null
     ];
 
     /**
@@ -86,10 +87,10 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'invoiceItemId' => false,
         'description' => false,
         'quantity' => false,
-        'direction' => false,
         'unitAmount' => false,
         'itemAmount' => false,
         'metadata' => false,
+        'direction' => false
     ];
 
     /**
@@ -183,10 +184,10 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'invoiceItemId' => 'invoiceItemId',
         'description' => 'description',
         'quantity' => 'quantity',
-        'direction' => 'direction',
         'unitAmount' => 'unitAmount',
         'itemAmount' => 'itemAmount',
         'metadata' => 'metadata',
+        'direction' => 'direction'
     ];
 
     /**
@@ -199,11 +200,11 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => 'setType',
         'invoiceItemId' => 'setInvoiceItemId',
         'description' => 'setDescription',
-        'quantity' => 'setQuantityValue',
-        'direction' => 'setDirection',
+        'quantity' => 'setQuantity',
         'unitAmount' => 'setUnitAmount',
         'itemAmount' => 'setItemAmount',
         'metadata' => 'setMetadata',
+        'direction' => 'setDirection'
     ];
 
     /**
@@ -216,11 +217,11 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => 'getType',
         'invoiceItemId' => 'getInvoiceItemId',
         'description' => 'getDescription',
-        'quantity' => 'getQuantityValue',
-        'direction' => 'getDirection',
+        'quantity' => 'getQuantity',
         'unitAmount' => 'getUnitAmount',
         'itemAmount' => 'getItemAmount',
         'metadata' => 'getMetadata',
+        'direction' => 'getDirection'
     ];
 
     /**
@@ -285,12 +286,12 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('invoiceItemId', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('quantity', $data ?? [], null);
-        $this->setIfExists('direction', $data ?? [], null);
         $this->setIfExists('unitAmount', $data ?? [], null);
         $this->setIfExists('itemAmount', $data ?? [], null);
         $this->setIfExists('metadata', $data ?? [], null);
+        $this->setIfExists('direction', $data ?? [], null);
 
-    }
+            }
 
     /**
     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
@@ -431,9 +432,9 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets quantity
+     * Quantity credited, from 1 to 999. Present only in quantity mode.
      *
-     * @return string|null
+     * @return int|null
      */
     public function getQuantity()
     {
@@ -443,7 +444,7 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets quantity
      *
-     * @param string|null $quantity The quantity.
+     * @param int|null $quantity Quantity credited, from 1 to 999. Present only in quantity mode.
      *
      * @return self
      */
@@ -454,55 +455,26 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
         return $this;
     }
 
-    /** @return int|null Quantity credited in quantity mode, serialized as a JSON integer. */
-    public function getQuantityValue()
-    {
-        return self::parseQuantityValue($this->container['quantity']);
-    }
-
     /**
-     * @param int|string|null $quantityValue Native integer or legacy integer string.
-     * @return self
+     * Money flow: C credits the customer; D debits the customer and subtracts itemAmount from the total.
+     *
+     * @return string|null
      */
-    public function setQuantityValue($quantityValue)
-    {
-        $value = self::parseQuantityValue($quantityValue);
-        $this->container['quantity'] = $value === null ? null : (string) $value;
-        return $this;
-    }
-
-    /** Converts only quantity scalars without truncation. */
-    private static function parseQuantityValue($value)
-    {
-        if ($value === null || is_int($value)) {
-            return $value;
-        }
-        if (!is_string($value) || !preg_match('/^[+-]?[0-9]+$/D', $value)) {
-            throw new \InvalidArgumentException('Quantity must be an integer or an integer string.');
-        }
-        $negative = $value[0] === '-';
-        $digits = ltrim($value, '+-0');
-        $canonical = ($negative && $digits !== '' ? '-' : '') . ($digits === '' ? '0' : $digits);
-        $quantity = filter_var($canonical, FILTER_VALIDATE_INT);
-        if ($quantity === false) {
-            throw new \InvalidArgumentException('Quantity must fit a native integer.');
-        }
-        return $quantity;
-    }
-
-    /** @return string|null Money flow: C credits the customer; D debits the customer. */
     public function getDirection()
     {
         return $this->container['direction'];
     }
 
     /**
-     * @param string|null $direction Money flow: C credits the customer; D debits the customer and subtracts itemAmount from the credit total.
+     * Sets direction.
+     *
+     * @param string|null $direction Money flow: C credits the customer; D debits the customer and subtracts itemAmount from the total.
      * @return self
      */
     public function setDirection($direction)
     {
         $this->container['direction'] = $direction;
+
         return $this;
     }
 
@@ -653,10 +625,10 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
                 // Check if the property value is an object and has a toArray() method
                 if (is_object($propertyValue) && method_exists($propertyValue, 'toArray')) {
                     $array[$propertyName] = $propertyValue->toArray();
-                    // Check if it's type datetime
+                // Check if it's type datetime
                 } elseif ($propertyValue instanceof \DateTime) {
                     $array[$propertyName] = $propertyValue->format(DATE_ATOM);
-                    // If it's an array type we should check whether it contains objects and if so call toArray method
+                // If it's an array type we should check whether it contains objects and if so call toArray method
                 } elseif (is_array($propertyValue)) {
                     $array[$propertyName] = array_map(function ($item) {
                         return $item instanceof ModelInterface ? $item->toArray() : $item;
@@ -679,7 +651,7 @@ class LineItem implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return json_encode(
             ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT,
+            JSON_PRETTY_PRINT
         );
     }
 }
