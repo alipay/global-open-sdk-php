@@ -5,9 +5,11 @@ namespace Model;
 class NotifyInvoiceInfo
 {
     public $invoiceId;
+    /** Invoice lifecycle: DRAFT, OPEN, PAID, UNCOLLECTIBLE, or VOID. Typically OPEN for PRE_PAYMENT and PAID for POST_PAYMENT. */
     public $invoiceStatus;
     public $originalAmount;
     public $prePaymentCreditNotesAmount;
+    /** Cumulative non-voided POST_PAYMENT credit-note amount, including processing/failed refunds until voided. Not the successfully refunded total; does not alter invoice total. */
     public $postPaymentCreditNotesAmount;
     public $adjustedAmount;
 

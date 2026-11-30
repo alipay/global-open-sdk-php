@@ -4,7 +4,9 @@ namespace Request\notify;
 
 class AlipayCreditNoteNotify extends \Request\notify\AlipayNotify
 {
+    /** Legacy payload notification ID. Delivery deduplication uses outer envelope notify_id. */
     public $notifyId;
+    /** Merchant-assigned creation request ID shared across lifecycle events. Use it for correlation, not delivery deduplication. */
     public $creditNoteRequestId;
     public $creditNoteNotificationType;
     public $customerId;

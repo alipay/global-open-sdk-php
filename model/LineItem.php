@@ -50,10 +50,11 @@ class LineItem  implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => 'string',
         'invoiceItemId' => 'string',
         'description' => 'string',
-        'quantity' => 'string',
+        'quantity' => 'int',
         'unitAmount' => '\request\model\Amount',
         'itemAmount' => '\request\model\Amount',
-        'metadata' => 'array<string,string>'
+        'metadata' => 'array<string,string>',
+        'direction' => 'string'
     ];
 
     /**
@@ -71,7 +72,8 @@ class LineItem  implements ModelInterface, ArrayAccess, \JsonSerializable
         'quantity' => null,
         'unitAmount' => null,
         'itemAmount' => null,
-        'metadata' => null
+        'metadata' => null,
+        'direction' => null
     ];
 
     /**
@@ -87,7 +89,8 @@ class LineItem  implements ModelInterface, ArrayAccess, \JsonSerializable
         'quantity' => false,
         'unitAmount' => false,
         'itemAmount' => false,
-        'metadata' => false
+        'metadata' => false,
+        'direction' => false
     ];
 
     /**
@@ -183,7 +186,8 @@ class LineItem  implements ModelInterface, ArrayAccess, \JsonSerializable
         'quantity' => 'quantity',
         'unitAmount' => 'unitAmount',
         'itemAmount' => 'itemAmount',
-        'metadata' => 'metadata'
+        'metadata' => 'metadata',
+        'direction' => 'direction'
     ];
 
     /**
@@ -199,7 +203,8 @@ class LineItem  implements ModelInterface, ArrayAccess, \JsonSerializable
         'quantity' => 'setQuantity',
         'unitAmount' => 'setUnitAmount',
         'itemAmount' => 'setItemAmount',
-        'metadata' => 'setMetadata'
+        'metadata' => 'setMetadata',
+        'direction' => 'setDirection'
     ];
 
     /**
@@ -215,7 +220,8 @@ class LineItem  implements ModelInterface, ArrayAccess, \JsonSerializable
         'quantity' => 'getQuantity',
         'unitAmount' => 'getUnitAmount',
         'itemAmount' => 'getItemAmount',
-        'metadata' => 'getMetadata'
+        'metadata' => 'getMetadata',
+        'direction' => 'getDirection'
     ];
 
     /**
@@ -283,6 +289,7 @@ class LineItem  implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('unitAmount', $data ?? [], null);
         $this->setIfExists('itemAmount', $data ?? [], null);
         $this->setIfExists('metadata', $data ?? [], null);
+        $this->setIfExists('direction', $data ?? [], null);
 
             }
 
@@ -425,9 +432,9 @@ class LineItem  implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets quantity
+     * Quantity credited, from 1 to 999. Present only in quantity mode.
      *
-     * @return string|null
+     * @return int|null
      */
     public function getQuantity()
     {
@@ -437,13 +444,36 @@ class LineItem  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets quantity
      *
-     * @param string|null $quantity The quantity.
+     * @param int|null $quantity Quantity credited, from 1 to 999. Present only in quantity mode.
      *
      * @return self
      */
     public function setQuantity($quantity)
     {
         $this->container['quantity'] = $quantity;
+
+        return $this;
+    }
+
+    /**
+     * Money flow: C credits the customer; D debits the customer and subtracts itemAmount from the total.
+     *
+     * @return string|null
+     */
+    public function getDirection()
+    {
+        return $this->container['direction'];
+    }
+
+    /**
+     * Sets direction.
+     *
+     * @param string|null $direction Money flow: C credits the customer; D debits the customer and subtracts itemAmount from the total.
+     * @return self
+     */
+    public function setDirection($direction)
+    {
+        $this->container['direction'] = $direction;
 
         return $this;
     }
