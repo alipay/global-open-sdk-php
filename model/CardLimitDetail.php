@@ -53,7 +53,8 @@ class CardLimitDetail  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dailyLimitMax' => 'string',
         'monthlyLimitMax' => 'string',
         'perTransactionLimitMax' => 'string',
-        'perCardLimitMax' => 'string'
+        'perCardLimitMax' => 'string',
+        'perTransactionLimitUpliftPercent' => 'int'
     ];
 
     /**
@@ -71,7 +72,8 @@ class CardLimitDetail  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dailyLimitMax' => null,
         'monthlyLimitMax' => null,
         'perTransactionLimitMax' => null,
-        'perCardLimitMax' => null
+        'perCardLimitMax' => null,
+        'perTransactionLimitUpliftPercent' => null
     ];
 
     /**
@@ -87,7 +89,8 @@ class CardLimitDetail  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dailyLimitMax' => false,
         'monthlyLimitMax' => false,
         'perTransactionLimitMax' => false,
-        'perCardLimitMax' => false
+        'perCardLimitMax' => false,
+        'perTransactionLimitUpliftPercent' => true
     ];
 
     /**
@@ -183,7 +186,8 @@ class CardLimitDetail  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dailyLimitMax' => 'dailyLimitMax',
         'monthlyLimitMax' => 'monthlyLimitMax',
         'perTransactionLimitMax' => 'perTransactionLimitMax',
-        'perCardLimitMax' => 'perCardLimitMax'
+        'perCardLimitMax' => 'perCardLimitMax',
+        'perTransactionLimitUpliftPercent' => 'perTransactionLimitUpliftPercent'
     ];
 
     /**
@@ -199,7 +203,8 @@ class CardLimitDetail  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dailyLimitMax' => 'setDailyLimitMax',
         'monthlyLimitMax' => 'setMonthlyLimitMax',
         'perTransactionLimitMax' => 'setPerTransactionLimitMax',
-        'perCardLimitMax' => 'setPerCardLimitMax'
+        'perCardLimitMax' => 'setPerCardLimitMax',
+        'perTransactionLimitUpliftPercent' => 'setPerTransactionLimitUpliftPercent'
     ];
 
     /**
@@ -215,7 +220,8 @@ class CardLimitDetail  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dailyLimitMax' => 'getDailyLimitMax',
         'monthlyLimitMax' => 'getMonthlyLimitMax',
         'perTransactionLimitMax' => 'getPerTransactionLimitMax',
-        'perCardLimitMax' => 'getPerCardLimitMax'
+        'perCardLimitMax' => 'getPerCardLimitMax',
+        'perTransactionLimitUpliftPercent' => 'getPerTransactionLimitUpliftPercent'
     ];
 
     /**
@@ -283,6 +289,7 @@ class CardLimitDetail  implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('monthlyLimitMax', $data ?? [], null);
         $this->setIfExists('perTransactionLimitMax', $data ?? [], null);
         $this->setIfExists('perCardLimitMax', $data ?? [], null);
+        $this->setIfExists('perTransactionLimitUpliftPercent', $data ?? [], null);
 
             }
 
@@ -525,6 +532,30 @@ class CardLimitDetail  implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setPerCardLimitMax($perCardLimitMax)
     {
         $this->container['perCardLimitMax'] = $perCardLimitMax;
+
+        return $this;
+    }
+
+    /**
+     * Gets perTransactionLimitUpliftPercent
+     *
+     * @return int|null
+     */
+    public function getPerTransactionLimitUpliftPercent()
+    {
+        return $this->container['perTransactionLimitUpliftPercent'];
+    }
+
+    /**
+     * Sets perTransactionLimitUpliftPercent
+     *
+     * @param int|null $perTransactionLimitUpliftPercent Effective per-transaction uplift, 0-100 inclusive, returned by inquireCardDetail. Zero is explicit. Unset or unusable uplift is omitted without creating parents or failing an successful inquiry.
+     *
+     * @return self
+     */
+    public function setPerTransactionLimitUpliftPercent($perTransactionLimitUpliftPercent)
+    {
+        $this->container['perTransactionLimitUpliftPercent'] = $perTransactionLimitUpliftPercent;
 
         return $this;
     }
