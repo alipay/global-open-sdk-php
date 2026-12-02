@@ -48,7 +48,6 @@ class AlipayCreateBindingSessionResponse  implements ModelInterface, ArrayAccess
     protected static $openAPITypes = [
         'result' => '\Model\Result',
         'normalUrl' => 'string',
-        'sdHash' => 'string',
         'bindingSessionData' => 'string',
         'bindingSessionExpiryTime' => 'string'
     ];
@@ -63,7 +62,6 @@ class AlipayCreateBindingSessionResponse  implements ModelInterface, ArrayAccess
     protected static $openAPIFormats = [
         'result' => null,
         'normalUrl' => null,
-        'sdHash' => null,
         'bindingSessionData' => null,
         'bindingSessionExpiryTime' => null
     ];
@@ -76,7 +74,6 @@ class AlipayCreateBindingSessionResponse  implements ModelInterface, ArrayAccess
     protected static $openAPINullables = [
         'result' => false,
         'normalUrl' => false,
-        'sdHash' => false,
         'bindingSessionData' => false,
         'bindingSessionExpiryTime' => false
     ];
@@ -169,7 +166,6 @@ class AlipayCreateBindingSessionResponse  implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'result' => 'result',
         'normalUrl' => 'normalUrl',
-        'sdHash' => 'sdHash',
         'bindingSessionData' => 'bindingSessionData',
         'bindingSessionExpiryTime' => 'bindingSessionExpiryTime'
     ];
@@ -182,7 +178,6 @@ class AlipayCreateBindingSessionResponse  implements ModelInterface, ArrayAccess
     protected static $setters = [
         'result' => 'setResult',
         'normalUrl' => 'setNormalUrl',
-        'sdHash' => 'setSdHash',
         'bindingSessionData' => 'setBindingSessionData',
         'bindingSessionExpiryTime' => 'setBindingSessionExpiryTime'
     ];
@@ -195,7 +190,6 @@ class AlipayCreateBindingSessionResponse  implements ModelInterface, ArrayAccess
     protected static $getters = [
         'result' => 'getResult',
         'normalUrl' => 'getNormalUrl',
-        'sdHash' => 'getSdHash',
         'bindingSessionData' => 'getBindingSessionData',
         'bindingSessionExpiryTime' => 'getBindingSessionExpiryTime'
     ];
@@ -259,7 +253,6 @@ class AlipayCreateBindingSessionResponse  implements ModelInterface, ArrayAccess
     {
         $this->setIfExists('result', $data ?? [], null);
         $this->setIfExists('normalUrl', $data ?? [], null);
-        $this->setIfExists('sdHash', $data ?? [], null);
         $this->setIfExists('bindingSessionData', $data ?? [], null);
         $this->setIfExists('bindingSessionExpiryTime', $data ?? [], null);
 
@@ -347,37 +340,13 @@ class AlipayCreateBindingSessionResponse  implements ModelInterface, ArrayAccess
     /**
      * Sets normalUrl
      *
-     * @param string|null $normalUrl Binding intermediate-page URL. Required when result.resultStatus=S.
+     * @param string|null $normalUrl URL of the user session page. Returned when session creation succeeds.
      *
      * @return self
      */
     public function setNormalUrl($normalUrl)
     {
         $this->container['normalUrl'] = $normalUrl;
-
-        return $this;
-    }
-
-    /**
-     * Gets sdHash
-     *
-     * @return string|null
-     */
-    public function getSdHash()
-    {
-        return $this->container['sdHash'];
-    }
-
-    /**
-     * Sets sdHash
-     *
-     * @param string|null $sdHash Mastercard L2 mandate hash. Required only when result.resultStatus=S and the request is CARD + MASTERCARD + authorizeOnBind=true + purchaseType=IMMEDIATE. Treat as opaque and pass unchanged to inquirePaymentToken. Not returned for other channels or scenarios. No separate length limit; subject to the total AMS message-size limit.
-     *
-     * @return self
-     */
-    public function setSdHash($sdHash)
-    {
-        $this->container['sdHash'] = $sdHash;
 
         return $this;
     }
@@ -395,7 +364,7 @@ class AlipayCreateBindingSessionResponse  implements ModelInterface, ArrayAccess
     /**
      * Sets bindingSessionData
      *
-     * @param string|null $bindingSessionData Encrypted binding-session data to pass unchanged to the frontend SDK. Do not parse or modify it. Required and non-empty only for successful CARD responses; omitted for APM and F/U. Valid until bindingSessionExpiryTime. Does not indicate completed binding or authorization, and is not a subsequent business-context identifier.
+     * @param string|null $bindingSessionData Encrypted data for initializing the frontend binding SDK. Pass it unchanged. Required and nonempty only for S + CARD; omitted for APM and F/U. Valid until bindingSessionExpiryTime.
      *
      * @return self
      */
@@ -419,7 +388,7 @@ class AlipayCreateBindingSessionResponse  implements ModelInterface, ArrayAccess
     /**
      * Sets bindingSessionExpiryTime
      *
-     * @param string|null $bindingSessionExpiryTime Binding session expiration time, required when result.resultStatus=S. If redirect is not completed by then, the session ends and binding remains incomplete. Use a new bindingRequestId to create a new session. Wire value is an RFC 3339 / ISO 8601 string with a timezone, up to 64 characters; it is not converted to a date object.
+     * @param string|null $bindingSessionExpiryTime Binding session expiration time as an ISO 8601 string with a timezone. Returned for S. After expiry, create a new session with a new bindingRequestId.
      *
      * @return self
      */

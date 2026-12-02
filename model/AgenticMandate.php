@@ -48,7 +48,7 @@ class AgenticMandate  implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'mandateId' => 'string',
         'intent' => '\Model\AgenticMandateIntent',
-        'order' => '\Model\Order'
+        'order' => '\Model\AgenticSessionOrder'
     ];
 
     /**
@@ -306,7 +306,7 @@ class AgenticMandate  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets mandateId
      *
-     * @param string|null $mandateId CreateBindingSession: Caller-provided Antom mandate identifier. Required when authorizeOnBind=true and reused unchanged by inquirePaymentToken. Forbidden when authorizeOnBind=false. Not a channel mandate ID or an idempotency key. CreateAuthenticationSession: Non-empty caller-generated Antom mandate handle, unique within merchant, userId and agent.agentId scope. Reuse unchanged in inquirePaymentToken. Not a channel mandate ID or request idempotency key. Required for createAuthenticationSession; use the createBindingSession parameter table for that session scenario.
+     * @param string|null $mandateId Caller-provided mandate identifier. Reuse it unchanged as mandateId in inquirePaymentToken.
      *
      * @return self
      */
@@ -344,7 +344,7 @@ class AgenticMandate  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets order
      *
-     * @return \model\Order|null
+     * @return \model\AgenticSessionOrder|null
      */
     public function getOrder()
     {
@@ -354,7 +354,7 @@ class AgenticMandate  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets order
      *
-     * @param \model\Order|null $order order
+     * @param \model\AgenticSessionOrder|null $order order
      *
      * @return self
      */

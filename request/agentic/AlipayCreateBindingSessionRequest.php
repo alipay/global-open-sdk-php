@@ -48,14 +48,15 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     protected static $openAPITypes = [
         'bindingRequestId' => 'string',
         'userLoginId' => 'string',
-        'agent' => '\Model\AgenticAgentInfo',
+        'agent' => '\Model\AgenticSessionAgentInfo',
         'authorizeOnBind' => 'bool',
-        'paymentMethod' => '\Model\AgenticPaymentMethod',
+        'paymentMethod' => '\Model\AgenticBindingPaymentMethod',
         'purchaseType' => 'string',
         'mandate' => '\Model\AgenticMandate',
-        'countryCode' => 'string',
         'redirectUrl' => 'string',
-        'env' => '\Model\Env'
+        'env' => '\Model\AgenticSessionEnv',
+        'userRegion' => 'string',
+        'bindingNotificationUrl' => 'string'
     ];
 
     /**
@@ -73,9 +74,10 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
         'paymentMethod' => null,
         'purchaseType' => null,
         'mandate' => null,
-        'countryCode' => null,
         'redirectUrl' => null,
-        'env' => null
+        'env' => null,
+        'userRegion' => null,
+        'bindingNotificationUrl' => null
     ];
 
     /**
@@ -91,9 +93,10 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
         'paymentMethod' => false,
         'purchaseType' => false,
         'mandate' => false,
-        'countryCode' => false,
         'redirectUrl' => false,
-        'env' => false
+        'env' => false,
+        'userRegion' => false,
+        'bindingNotificationUrl' => false
     ];
 
     /**
@@ -189,9 +192,10 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
         'paymentMethod' => 'paymentMethod',
         'purchaseType' => 'purchaseType',
         'mandate' => 'mandate',
-        'countryCode' => 'countryCode',
         'redirectUrl' => 'redirectUrl',
-        'env' => 'env'
+        'env' => 'env',
+        'userRegion' => 'userRegion',
+        'bindingNotificationUrl' => 'bindingNotificationUrl'
     ];
 
     /**
@@ -207,9 +211,10 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
         'paymentMethod' => 'setPaymentMethod',
         'purchaseType' => 'setPurchaseType',
         'mandate' => 'setMandate',
-        'countryCode' => 'setCountryCode',
         'redirectUrl' => 'setRedirectUrl',
-        'env' => 'setEnv'
+        'env' => 'setEnv',
+        'userRegion' => 'setUserRegion',
+        'bindingNotificationUrl' => 'setBindingNotificationUrl'
     ];
 
     /**
@@ -225,9 +230,10 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
         'paymentMethod' => 'getPaymentMethod',
         'purchaseType' => 'getPurchaseType',
         'mandate' => 'getMandate',
-        'countryCode' => 'getCountryCode',
         'redirectUrl' => 'getRedirectUrl',
-        'env' => 'getEnv'
+        'env' => 'getEnv',
+        'userRegion' => 'getUserRegion',
+        'bindingNotificationUrl' => 'getBindingNotificationUrl'
     ];
 
     /**
@@ -294,9 +300,10 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
         $this->setIfExists('paymentMethod', $data ?? [], null);
         $this->setIfExists('purchaseType', $data ?? [], null);
         $this->setIfExists('mandate', $data ?? [], null);
-        $this->setIfExists('countryCode', $data ?? [], null);
         $this->setIfExists('redirectUrl', $data ?? [], null);
         $this->setIfExists('env', $data ?? [], null);
+        $this->setIfExists('userRegion', $data ?? [], null);
+        $this->setIfExists('bindingNotificationUrl', $data ?? [], null);
 
          $this->setPath("/ams/api/v1/agenticPayment/createBindingSession"); 
     }
@@ -398,7 +405,7 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     /**
      * Sets userLoginId
      *
-     * @param string $userLoginId User email address. This SDK field is a string; no email-format validation is imposed.
+     * @param string $userLoginId Email address of the user.
      *
      * @return self
      */
@@ -412,7 +419,7 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     /**
      * Gets agent
      *
-     * @return \model\AgenticAgentInfo
+     * @return \model\AgenticSessionAgentInfo
      */
     public function getAgent()
     {
@@ -422,7 +429,7 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     /**
      * Sets agent
      *
-     * @param \model\AgenticAgentInfo $agent agent
+     * @param \model\AgenticSessionAgentInfo $agent agent
      *
      * @return self
      */
@@ -446,7 +453,7 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     /**
      * Sets authorizeOnBind
      *
-     * @param bool $authorizeOnBind Whether to authorize while binding the payment method. false means binding only; true currently supports Visa, as stated in this field description. The selectedCardBrand field has its own documented combination restrictions.
+     * @param bool $authorizeOnBind Whether to authorize while binding. false binds only; true supports Visa and Mastercard.
      *
      * @return self
      */
@@ -460,7 +467,7 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     /**
      * Gets paymentMethod
      *
-     * @return \model\AgenticPaymentMethod
+     * @return \model\AgenticBindingPaymentMethod
      */
     public function getPaymentMethod()
     {
@@ -470,7 +477,7 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     /**
      * Sets paymentMethod
      *
-     * @param \model\AgenticPaymentMethod $paymentMethod paymentMethod
+     * @param \model\AgenticBindingPaymentMethod $paymentMethod paymentMethod
      *
      * @return self
      */
@@ -494,7 +501,7 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     /**
      * Sets purchaseType
      *
-     * @param string|null $purchaseType Purchase mode: IMMEDIATE (in-session purchase) or AUTONOMOUS (delegated purchase). RECURRING is reserved and unsupported; it returns PARAM_ILLEGAL/F without creating a session. Supported values (case-sensitive): IMMEDIATE, AUTONOMOUS.
+     * @param string|null $purchaseType Purchase type: IMMEDIATE for an in-session transaction or AUTONOMOUS for a delegated purchase.
      *
      * @return self
      */
@@ -530,30 +537,6 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     }
 
     /**
-     * Gets countryCode
-     *
-     * @return string|null
-     */
-    public function getCountryCode()
-    {
-        return $this->container['countryCode'];
-    }
-
-    /**
-     * Sets countryCode
-     *
-     * @param string|null $countryCode ISO 3166-1 alpha-2 two-letter country or region code. Required only for Visa CARD binding; omit for other channels.
-     *
-     * @return self
-     */
-    public function setCountryCode($countryCode)
-    {
-        $this->container['countryCode'] = $countryCode;
-
-        return $this;
-    }
-
-    /**
      * Gets redirectUrl
      *
      * @return string|null
@@ -566,7 +549,7 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     /**
      * Sets redirectUrl
      *
-     * @param string|null $redirectUrl URL to which the user is redirected after completing the session.
+     * @param string|null $redirectUrl URL to redirect the user to after completing the session.
      *
      * @return self
      */
@@ -580,7 +563,7 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     /**
      * Gets env
      *
-     * @return \model\Env
+     * @return \model\AgenticSessionEnv
      */
     public function getEnv()
     {
@@ -590,13 +573,61 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     /**
      * Sets env
      *
-     * @param \model\Env $env env
+     * @param \model\AgenticSessionEnv $env env
      *
      * @return self
      */
     public function setEnv($env)
     {
         $this->container['env'] = $env;
+
+        return $this;
+    }
+
+    /**
+     * Gets userRegion
+     *
+     * @return string|null
+     */
+    public function getUserRegion()
+    {
+        return $this->container['userRegion'];
+    }
+
+    /**
+     * Sets userRegion
+     *
+     * @param string|null $userRegion User country or region as an ISO 3166-1 alpha-2 two-letter code. Required only for Visa CARD binding; omit it for other channels.
+     *
+     * @return self
+     */
+    public function setUserRegion($userRegion)
+    {
+        $this->container['userRegion'] = $userRegion;
+
+        return $this;
+    }
+
+    /**
+     * Gets bindingNotificationUrl
+     *
+     * @return string|null
+     */
+    public function getBindingNotificationUrl()
+    {
+        return $this->container['bindingNotificationUrl'];
+    }
+
+    /**
+     * Sets bindingNotificationUrl
+     *
+     * @param string|null $bindingNotificationUrl HTTPS URL for binding-result notifications. If omitted, obtain the result through inquireBinding.
+     *
+     * @return self
+     */
+    public function setBindingNotificationUrl($bindingNotificationUrl)
+    {
+        $this->container['bindingNotificationUrl'] = $bindingNotificationUrl;
 
         return $this;
     }

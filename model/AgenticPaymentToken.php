@@ -340,7 +340,7 @@ class AgenticPaymentToken  implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets token
      *
-     * @param string $token One-time restricted payment credential (network token / DPAN). Required when result.resultStatus=S.
+     * @param string $token Payment credential value. Returned for S; card payment methods return a network token or DPAN.
      *
      * @return self
      */
@@ -364,7 +364,7 @@ class AgenticPaymentToken  implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets tokenExpirationYear
      *
-     * @param string|null $tokenExpirationYear Four-digit year YYYY. Required for successful Visa/Mastercard CARD responses; omitted for A+.
+     * @param string|null $tokenExpirationYear Expiration year in YYYY format. Returned for successful card payment methods; omitted for wallets.
      *
      * @return self
      */
@@ -388,7 +388,7 @@ class AgenticPaymentToken  implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets tokenExpirationMonth
      *
-     * @param string|null $tokenExpirationMonth Two-digit month MM, from 01 to 12. Required for successful Visa/Mastercard CARD responses; omitted for A+.
+     * @param string|null $tokenExpirationMonth Expiration month in MM format, from 01 to 12. Returned for successful card payment methods; omitted for wallets.
      *
      * @return self
      */
@@ -412,7 +412,7 @@ class AgenticPaymentToken  implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets tokenExpiration
      *
-     * @param string $tokenExpiration Credential expiration time, required when result.resultStatus=S. Wire value is an RFC 3339 / ISO 8601 string with a timezone, up to 64 characters; it is not converted to a date object.
+     * @param string $tokenExpiration Credential expiration timestamp as an ISO 8601 string with a timezone. Returned when resultStatus is S.
      *
      * @return self
      */
@@ -436,7 +436,7 @@ class AgenticPaymentToken  implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets status
      *
-     * @param string|null $status Optional credential availability snapshot. The only public value is ACTIVE. Expiration is expressed by tokenExpiration; EXPIRED, SUSPENDED and REVOKED are not returned. The credential cannot be used after expiration or restored to ACTIVE. Unknown or unmappable channel status, or inability to confirm usability, produces PROCESS_FAIL/F without paymentToken. May be omitted when successful issuance guarantees usability. Supported values (case-sensitive): ACTIVE.
+     * @param string|null $status Availability status of the payment credential.
      *
      * @return self
      */
@@ -460,7 +460,7 @@ class AgenticPaymentToken  implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets dynamicDataType
      *
-     * @param string|null $dynamicDataType Dynamic cryptogram type, required for successful Visa/Mastercard responses and omitted for A+. Closed values: DAVV, TAVV, CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM, DYNAMIC_CARD_SECURITY_CODE. Visa uses DAVV/TAVV; Mastercard uses the other two values. Missing or unmappable channel dynamic data produces PROCESS_FAIL/F without paymentToken. Supported values (case-sensitive): DAVV, TAVV, CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM, DYNAMIC_CARD_SECURITY_CODE.
+     * @param string|null $dynamicDataType Dynamic cryptogram type. Returned for S + CARD; omitted for wallets. Values: DAVV, TAVV, CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM, DYNAMIC_CARD_SECURITY_CODE.
      *
      * @return self
      */
@@ -484,7 +484,7 @@ class AgenticPaymentToken  implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets dynamicDataValue
      *
-     * @param string|null $dynamicDataValue Dynamic cryptogram value, required for successful Visa/Mastercard responses and omitted for A+. Missing channel dynamic data produces PROCESS_FAIL/F without paymentToken.
+     * @param string|null $dynamicDataValue Dynamic cryptogram value. Returned for successful card payment methods; omitted for wallets.
      *
      * @return self
      */

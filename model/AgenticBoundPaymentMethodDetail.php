@@ -299,7 +299,7 @@ class AgenticBoundPaymentMethodDetail  implements ModelInterface, ArrayAccess, \
     /**
      * Sets cardBrand
      *
-     * @param string|null $cardBrand Controlled card-brand display value. Required for CARD; the closed, case-sensitive values are VISA and MASTERCARD. Other card brands are excluded from paymentMethods. APM wallet names are returned in paymentMethodType. Supported values (case-sensitive): VISA, MASTERCARD.
+     * @param string|null $cardBrand Card brand.
      *
      * @return self
      */
@@ -323,7 +323,7 @@ class AgenticBoundPaymentMethodDetail  implements ModelInterface, ArrayAccess, \
     /**
      * Sets lastFour
      *
-     * @param string|null $lastFour Masked last-four-character summary of the payment asset or account. Returned for CARD and the currently supported APM wallets.
+     * @param string|null $lastFour Last four characters of the card number or wallet account.
      *
      * @return self
      */

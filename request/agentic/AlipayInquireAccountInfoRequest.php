@@ -48,8 +48,8 @@ class AlipayInquireAccountInfoRequest   extends AlipayRequest  implements ModelI
     protected static $openAPITypes = [
         'requestId' => 'string',
         'userLoginId' => 'string',
-        'agent' => '\Model\AgenticAgentInfo',
-        'env' => '\Model\Env'
+        'agent' => '\Model\AgenticAccountAgentInfo',
+        'env' => '\Model\AgenticAccountEnv'
     ];
 
     /**
@@ -350,7 +350,7 @@ class AlipayInquireAccountInfoRequest   extends AlipayRequest  implements ModelI
     /**
      * Sets userLoginId
      *
-     * @param string $userLoginId User email address. This SDK field is a string; no email-format validation is imposed.
+     * @param string $userLoginId Email address of the user.
      *
      * @return self
      */
@@ -364,7 +364,7 @@ class AlipayInquireAccountInfoRequest   extends AlipayRequest  implements ModelI
     /**
      * Gets agent
      *
-     * @return \model\AgenticAgentInfo
+     * @return \model\AgenticAccountAgentInfo
      */
     public function getAgent()
     {
@@ -374,7 +374,7 @@ class AlipayInquireAccountInfoRequest   extends AlipayRequest  implements ModelI
     /**
      * Sets agent
      *
-     * @param \model\AgenticAgentInfo $agent agent
+     * @param \model\AgenticAccountAgentInfo $agent agent
      *
      * @return self
      */
@@ -388,7 +388,7 @@ class AlipayInquireAccountInfoRequest   extends AlipayRequest  implements ModelI
     /**
      * Gets env
      *
-     * @return \model\Env
+     * @return \model\AgenticAccountEnv
      */
     public function getEnv()
     {
@@ -398,7 +398,7 @@ class AlipayInquireAccountInfoRequest   extends AlipayRequest  implements ModelI
     /**
      * Sets env
      *
-     * @param \model\Env $env env
+     * @param \model\AgenticAccountEnv $env env
      *
      * @return self
      */
