@@ -50,7 +50,9 @@ class AlipayBillingSubscriptionCancelRequest   extends AlipayRequest  implements
         'cancellationType' => 'string',
         'cancellationReason' => 'string',
         'cancellationDetails' => '\Model\BillingSubscriptionCancelCancellationDetails',
-        'prorationBehavior' => 'string'
+        'prorationBehavior' => 'string',
+        'isFullRefund' => 'string',
+        'refundAmount' => '\Model\Amount'
     ];
 
     /**
@@ -65,7 +67,9 @@ class AlipayBillingSubscriptionCancelRequest   extends AlipayRequest  implements
         'cancellationType' => null,
         'cancellationReason' => null,
         'cancellationDetails' => null,
-        'prorationBehavior' => null
+        'prorationBehavior' => null,
+        'isFullRefund' => null,
+        'refundAmount' => null
     ];
 
     /**
@@ -78,7 +82,9 @@ class AlipayBillingSubscriptionCancelRequest   extends AlipayRequest  implements
         'cancellationType' => false,
         'cancellationReason' => false,
         'cancellationDetails' => false,
-        'prorationBehavior' => false
+        'prorationBehavior' => false,
+        'isFullRefund' => false,
+        'refundAmount' => false
     ];
 
     /**
@@ -171,7 +177,9 @@ class AlipayBillingSubscriptionCancelRequest   extends AlipayRequest  implements
         'cancellationType' => 'cancellationType',
         'cancellationReason' => 'cancellationReason',
         'cancellationDetails' => 'cancellationDetails',
-        'prorationBehavior' => 'prorationBehavior'
+        'prorationBehavior' => 'prorationBehavior',
+        'isFullRefund' => 'isFullRefund',
+        'refundAmount' => 'refundAmount'
     ];
 
     /**
@@ -184,7 +192,9 @@ class AlipayBillingSubscriptionCancelRequest   extends AlipayRequest  implements
         'cancellationType' => 'setCancellationType',
         'cancellationReason' => 'setCancellationReason',
         'cancellationDetails' => 'setCancellationDetails',
-        'prorationBehavior' => 'setProrationBehavior'
+        'prorationBehavior' => 'setProrationBehavior',
+        'isFullRefund' => 'setIsFullRefund',
+        'refundAmount' => 'setRefundAmount'
     ];
 
     /**
@@ -197,7 +207,9 @@ class AlipayBillingSubscriptionCancelRequest   extends AlipayRequest  implements
         'cancellationType' => 'getCancellationType',
         'cancellationReason' => 'getCancellationReason',
         'cancellationDetails' => 'getCancellationDetails',
-        'prorationBehavior' => 'getProrationBehavior'
+        'prorationBehavior' => 'getProrationBehavior',
+        'isFullRefund' => 'getIsFullRefund',
+        'refundAmount' => 'getRefundAmount'
     ];
 
     /**
@@ -262,6 +274,8 @@ class AlipayBillingSubscriptionCancelRequest   extends AlipayRequest  implements
         $this->setIfExists('cancellationReason', $data ?? [], null);
         $this->setIfExists('cancellationDetails', $data ?? [], null);
         $this->setIfExists('prorationBehavior', $data ?? [], null);
+        $this->setIfExists('isFullRefund', $data ?? [], null);
+        $this->setIfExists('refundAmount', $data ?? [], null);
 
          $this->setPath("/ams/api/v1/billing/subscription/cancel"); 
     }
@@ -427,6 +441,54 @@ class AlipayBillingSubscriptionCancelRequest   extends AlipayRequest  implements
     public function setProrationBehavior($prorationBehavior)
     {
         $this->container['prorationBehavior'] = $prorationBehavior;
+
+        return $this;
+    }
+
+    /**
+     * Gets isFullRefund
+     *
+     * @return string|null
+     */
+    public function getIsFullRefund()
+    {
+        return $this->container['isFullRefund'];
+    }
+
+    /**
+     * Sets isFullRefund
+     *
+     * @param string|null $isFullRefund Full refund selector for enabled prepaid TERMINATE. \"true\" refunds the current-period eligible balance and excludes refundAmount. \"false\" or omission is neutral. Not nullable.
+     *
+     * @return self
+     */
+    public function setIsFullRefund($isFullRefund)
+    {
+        $this->container['isFullRefund'] = $isFullRefund;
+
+        return $this;
+    }
+
+    /**
+     * Gets refundAmount
+     *
+     * @return \model\Amount|null
+     */
+    public function getRefundAmount()
+    {
+        return $this->container['refundAmount'];
+    }
+
+    /**
+     * Sets refundAmount
+     *
+     * @param \model\Amount|null $refundAmount refundAmount
+     *
+     * @return self
+     */
+    public function setRefundAmount($refundAmount)
+    {
+        $this->container['refundAmount'] = $refundAmount;
 
         return $this;
     }

@@ -52,8 +52,9 @@ class AlipayBillingSubscriptionCancelResponse  implements ModelInterface, ArrayA
         'canceledAt' => 'string',
         'cancelAtPeriodEnd' => 'bool',
         'creditNoteId' => 'string',
-        'creditNoteAmount' => 'int',
-        'creditNoteCurrency' => 'string'
+        'creditNoteAmount' => 'string',
+        'creditNoteCurrency' => 'string',
+        'creditNoteIds' => 'string[]'
     ];
 
     /**
@@ -70,8 +71,9 @@ class AlipayBillingSubscriptionCancelResponse  implements ModelInterface, ArrayA
         'canceledAt' => null,
         'cancelAtPeriodEnd' => null,
         'creditNoteId' => null,
-        'creditNoteAmount' => 'int64',
-        'creditNoteCurrency' => null
+        'creditNoteAmount' => null,
+        'creditNoteCurrency' => null,
+        'creditNoteIds' => null
     ];
 
     /**
@@ -87,7 +89,8 @@ class AlipayBillingSubscriptionCancelResponse  implements ModelInterface, ArrayA
         'cancelAtPeriodEnd' => false,
         'creditNoteId' => false,
         'creditNoteAmount' => false,
-        'creditNoteCurrency' => false
+        'creditNoteCurrency' => false,
+        'creditNoteIds' => false
     ];
 
     /**
@@ -183,7 +186,8 @@ class AlipayBillingSubscriptionCancelResponse  implements ModelInterface, ArrayA
         'cancelAtPeriodEnd' => 'cancelAtPeriodEnd',
         'creditNoteId' => 'creditNoteId',
         'creditNoteAmount' => 'creditNoteAmount',
-        'creditNoteCurrency' => 'creditNoteCurrency'
+        'creditNoteCurrency' => 'creditNoteCurrency',
+        'creditNoteIds' => 'creditNoteIds'
     ];
 
     /**
@@ -199,7 +203,8 @@ class AlipayBillingSubscriptionCancelResponse  implements ModelInterface, ArrayA
         'cancelAtPeriodEnd' => 'setCancelAtPeriodEnd',
         'creditNoteId' => 'setCreditNoteId',
         'creditNoteAmount' => 'setCreditNoteAmount',
-        'creditNoteCurrency' => 'setCreditNoteCurrency'
+        'creditNoteCurrency' => 'setCreditNoteCurrency',
+        'creditNoteIds' => 'setCreditNoteIds'
     ];
 
     /**
@@ -215,7 +220,8 @@ class AlipayBillingSubscriptionCancelResponse  implements ModelInterface, ArrayA
         'cancelAtPeriodEnd' => 'getCancelAtPeriodEnd',
         'creditNoteId' => 'getCreditNoteId',
         'creditNoteAmount' => 'getCreditNoteAmount',
-        'creditNoteCurrency' => 'getCreditNoteCurrency'
+        'creditNoteCurrency' => 'getCreditNoteCurrency',
+        'creditNoteIds' => 'getCreditNoteIds'
     ];
 
     /**
@@ -283,6 +289,7 @@ class AlipayBillingSubscriptionCancelResponse  implements ModelInterface, ArrayA
         $this->setIfExists('creditNoteId', $data ?? [], null);
         $this->setIfExists('creditNoteAmount', $data ?? [], null);
         $this->setIfExists('creditNoteCurrency', $data ?? [], null);
+        $this->setIfExists('creditNoteIds', $data ?? [], null);
 
             }
 
@@ -476,7 +483,7 @@ class AlipayBillingSubscriptionCancelResponse  implements ModelInterface, ArrayA
     /**
      * Sets creditNoteId
      *
-     * @param string|null $creditNoteId The generated credit note ID. Returned for an immediate termination that generates prorated credit. Maximum length: 64 characters.
+     * @param string|null $creditNoteId Single credit note ID under the existing cancellation contract. Omitted on explicit full or exact refund responses, which return creditNoteIds instead.
      *
      * @return self
      */
@@ -490,7 +497,7 @@ class AlipayBillingSubscriptionCancelResponse  implements ModelInterface, ArrayA
     /**
      * Gets creditNoteAmount
      *
-     * @return int|null
+     * @return string|null
      */
     public function getCreditNoteAmount()
     {
@@ -500,7 +507,7 @@ class AlipayBillingSubscriptionCancelResponse  implements ModelInterface, ArrayA
     /**
      * Sets creditNoteAmount
      *
-     * @param int|null $creditNoteAmount The credit amount in the smallest currency unit. Returned together with `creditNoteId` and `creditNoteCurrency`.
+     * @param string|null $creditNoteAmount Total credited amount in minor units, represented as a digit string. Explicit refund success returns \"0\" through \"9007199254740991\". Omitted on managed refusal, conflict, or unresolved outcomes.
      *
      * @return self
      */
@@ -524,13 +531,37 @@ class AlipayBillingSubscriptionCancelResponse  implements ModelInterface, ArrayA
     /**
      * Sets creditNoteCurrency
      *
-     * @param string|null $creditNoteCurrency The three-letter ISO 4217 currency code for `creditNoteAmount`. Returned together with `creditNoteId`. Maximum length: 3 characters.
+     * @param string|null $creditNoteCurrency Currency of the credited amount. Explicit refund success uses one currency for all notes; exact refunds use the requested currency. Three uppercase ISO 4217 letters. Legacy behavior is unchanged.
      *
      * @return self
      */
     public function setCreditNoteCurrency($creditNoteCurrency)
     {
         $this->container['creditNoteCurrency'] = $creditNoteCurrency;
+
+        return $this;
+    }
+
+    /**
+     * Gets creditNoteIds
+     *
+     * @return string[]|null
+     */
+    public function getCreditNoteIds()
+    {
+        return $this->container['creditNoteIds'];
+    }
+
+    /**
+     * Sets creditNoteIds
+     *
+     * @param string[]|null $creditNoteIds Issued note IDs on explicit refund success. Zero-balance full refund returns []. Omitted on legacy, refusal, conflict, or unresolved outcomes. Up to 100 distinct IDs, 64 ASCII characters each.
+     *
+     * @return self
+     */
+    public function setCreditNoteIds($creditNoteIds)
+    {
+        $this->container['creditNoteIds'] = $creditNoteIds;
 
         return $this;
     }
