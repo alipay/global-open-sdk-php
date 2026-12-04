@@ -350,7 +350,7 @@ class AlipayInquireAccountInfoRequest   extends AlipayRequest  implements ModelI
     /**
      * Sets userLoginId
      *
-     * @param string $userLoginId User email address. This SDK field is a string; no email-format validation is imposed.
+     * @param string $userLoginId Email address of the user. Maximum length: 64 characters.
      *
      * @return self
      */

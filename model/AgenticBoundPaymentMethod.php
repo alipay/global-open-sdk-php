@@ -315,7 +315,7 @@ class AgenticBoundPaymentMethod  implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets paymentMethodType
      *
-     * @param string $paymentMethodType Payment method type. The closed, case-sensitive values are CARD, AlipayCN, AlipayHK and MPay. Internal wallet names with underscores are not public values; unsupported values return PARAM_ILLEGAL/F. Supported values (case-sensitive): CARD, AlipayCN, AlipayHK, MPay.
+     * @param string $paymentMethodType Payment method type. Supported case-sensitive values are CARD, AlipayCN, AlipayHK, and MPay. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -339,7 +339,7 @@ class AgenticBoundPaymentMethod  implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets paymentMethodId
      *
-     * @param string $paymentMethodId An opaque payment method reference returned by Antom for subsequent Agentic Payment calls. Do not parse it or depend on its format, lifetime or reuse count. This is not a payment credential or channel token.
+     * @param string $paymentMethodId Payment method identifier returned by inquireAccountInfo. Pass the selected asset reference unchanged. Maximum length: 128 characters.
      *
      * @return self
      */
