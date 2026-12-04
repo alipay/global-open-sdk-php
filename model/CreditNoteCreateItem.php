@@ -330,7 +330,7 @@ class CreditNoteCreateItem  implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets type
      *
-     * @param string $type The credit note item type. Valid values are INVOICE_LINE_ITEM and CUSTOM_LINE_ITEM. Maximum length: 32 characters.
+     * @param string $type INVOICE_LINE_ITEM or CUSTOM_LINE_ITEM for each provided line. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -354,7 +354,7 @@ class CreditNoteCreateItem  implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets invoiceItemId
      *
-     * @param string|null $invoiceItemId The invoice item ID. Required when type is INVOICE_LINE_ITEM. Maximum length: 64 characters.
+     * @param string|null $invoiceItemId Required for an invoice-linked line. Use an item on the specified invoice. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -378,7 +378,7 @@ class CreditNoteCreateItem  implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets description
      *
-     * @param string|null $description The custom line item description. Required when type is CUSTOM_LINE_ITEM. Maximum length: 256 characters.
+     * @param string|null $description Supply a nonempty business description for a custom line. Omit an unset optional description for an invoice line. Explicit JSON null is outside the v1 schema. Maximum length: 256 characters.
      *
      * @return self
      */
@@ -402,7 +402,7 @@ class CreditNoteCreateItem  implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets quantity
      *
-     * @param int|null $quantity The quantity to credit. For an INVOICE_LINE_ITEM, provide either quantity or itemAmount, but not both.
+     * @param int|null $quantity Whole quantity 1–999. Invoice quantity mode requires it and uses the remaining eligible quantity. Custom unit pricing defaults to 1. Omit it in amount mode.
      *
      * @return self
      */

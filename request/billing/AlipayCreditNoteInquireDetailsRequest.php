@@ -296,7 +296,7 @@ class AlipayCreditNoteInquireDetailsRequest   extends AlipayRequest  implements 
     /**
      * Sets creditNoteId
      *
-     * @param string $creditNoteId The credit note ID. Maximum length: 64 characters.
+     * @param string $creditNoteId Opaque credit note business ID from Create or Inquiry List. Pass unchanged; nonblank, at most 64 characters. Do not enforce a prefix or alphanumeric-only pattern.
      *
      * @return self
      */

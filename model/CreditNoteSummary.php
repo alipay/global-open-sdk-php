@@ -397,7 +397,7 @@ class CreditNoteSummary  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets creditNoteId
      *
-     * @param string $creditNoteId The credit note ID. Maximum length: 64 characters.
+     * @param string $creditNoteId Credit note ID. Pass this ID back unchanged when using it as a List cursor. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -421,7 +421,7 @@ class CreditNoteSummary  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets customerId
      *
-     * @param string|null $customerId The unique ID assigned by Antom to identify a customer. Maximum length: 64 characters.
+     * @param string|null $customerId Customer ID. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -445,7 +445,7 @@ class CreditNoteSummary  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets invoiceId
      *
-     * @param string $invoiceId The invoice ID. Maximum length: 64 characters.
+     * @param string $invoiceId Invoice ID. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -469,7 +469,7 @@ class CreditNoteSummary  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets type
      *
-     * @param string $type The type. Maximum length: 32 characters.
+     * @param string $type PRE_PAYMENT or POST_PAYMENT. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -493,7 +493,7 @@ class CreditNoteSummary  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets status
      *
-     * @param string $status The current status. Maximum length: 32 characters.
+     * @param string $status Current note state. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -565,7 +565,7 @@ class CreditNoteSummary  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets reason
      *
-     * @param string|null $reason The reason for the status change. Maximum length: 32 characters.
+     * @param string|null $reason Returned when a reason is saved. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -589,7 +589,7 @@ class CreditNoteSummary  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets effectiveDate
      *
-     * @param string $effectiveDate The effective date. Maximum length: 29 characters.
+     * @param string $effectiveDate Effective date in UTC. Maximum length: 29 characters.
      *
      * @return self
      */
@@ -613,7 +613,7 @@ class CreditNoteSummary  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets refundStatus
      *
-     * @param string|null $refundStatus The refund status. Maximum length: 32 characters. Note: See documentation for details.
+     * @param string|null $refundStatus Returned when refund progress exists. PRE_PAYMENT uses NOT_APPLICABLE where represented. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -637,7 +637,7 @@ class CreditNoteSummary  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets voidedAt
      *
-     * @param string|null $voidedAt The voided at. Maximum length: 29 characters.
+     * @param string|null $voidedAt Returned when the note was voided. Maximum length: 29 characters.
      *
      * @return self
      */
@@ -661,7 +661,7 @@ class CreditNoteSummary  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets refundedAt
      *
-     * @param string|null $refundedAt The refunded at. Maximum length: 29 characters.
+     * @param string|null $refundedAt Returned when the refund succeeded. Maximum length: 29 characters.
      *
      * @return self
      */
@@ -685,7 +685,7 @@ class CreditNoteSummary  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets createdAt
      *
-     * @param string $createdAt The created at. Maximum length: 29 characters.
+     * @param string $createdAt Creation timestamp in UTC. Maximum length: 29 characters.
      *
      * @return self
      */
