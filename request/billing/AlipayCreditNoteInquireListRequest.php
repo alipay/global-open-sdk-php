@@ -363,7 +363,7 @@ class AlipayCreditNoteInquireListRequest   extends AlipayRequest  implements Mod
     /**
      * Sets invoiceId
      *
-     * @param string|null $invoiceId The invoice ID. Maximum length: 64 characters.
+     * @param string|null $invoiceId Send to limit the query to one invoice. Omit for the merchant-wide query. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -387,7 +387,7 @@ class AlipayCreditNoteInquireListRequest   extends AlipayRequest  implements Mod
     /**
      * Sets customerId
      *
-     * @param string|null $customerId The unique ID assigned by Antom to identify a customer. Maximum length: 64 characters.
+     * @param string|null $customerId Send to filter by customer. Omit to include all customers in the merchant scope. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -411,7 +411,7 @@ class AlipayCreditNoteInquireListRequest   extends AlipayRequest  implements Mod
     /**
      * Sets status
      *
-     * @param string|null $status The current status. Maximum length: 128 characters.
+     * @param string|null $status Send a comma-separated list to filter by saved status. Omit for all statuses. Maximum length: 128 characters.
      *
      * @return self
      */
@@ -435,7 +435,7 @@ class AlipayCreditNoteInquireListRequest   extends AlipayRequest  implements Mod
     /**
      * Sets type
      *
-     * @param string|null $type The type. Maximum length: 32 characters.
+     * @param string|null $type Send PRE_PAYMENT or POST_PAYMENT to filter by type. Omit for both. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -459,7 +459,7 @@ class AlipayCreditNoteInquireListRequest   extends AlipayRequest  implements Mod
     /**
      * Sets reason
      *
-     * @param string|null $reason The reason for the status change. Maximum length: 32 characters.
+     * @param string|null $reason Send to limit the results to one credit reason. Omit for all reasons. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -483,7 +483,7 @@ class AlipayCreditNoteInquireListRequest   extends AlipayRequest  implements Mod
     /**
      * Sets startDate
      *
-     * @param string|null $startDate The start date. Maximum length: 29 characters.
+     * @param string|null $startDate Send an inclusive lower bound on creation time in ISO 8601 UTC. A date-only value starts at UTC midnight. Omit for no lower bound. Maximum length: 29 characters.
      *
      * @return self
      */
@@ -507,7 +507,7 @@ class AlipayCreditNoteInquireListRequest   extends AlipayRequest  implements Mod
     /**
      * Sets endDate
      *
-     * @param string|null $endDate The end date. Maximum length: 29 characters.
+     * @param string|null $endDate Send an inclusive upper bound on creation time in ISO 8601 UTC. A date-only value starts at UTC midnight. Omit for no upper bound. The end must be on or after the start. Maximum length: 29 characters.
      *
      * @return self
      */
@@ -531,7 +531,7 @@ class AlipayCreditNoteInquireListRequest   extends AlipayRequest  implements Mod
     /**
      * Sets startingAfter
      *
-     * @param string|null $startingAfter The starting after. Maximum length: 64 characters. Note: See documentation for details.
+     * @param string|null $startingAfter Return results after the cursor in the List response order. Use the last creditNoteId from the current page. Omit when using endingBefore. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -555,7 +555,7 @@ class AlipayCreditNoteInquireListRequest   extends AlipayRequest  implements Mod
     /**
      * Sets endingBefore
      *
-     * @param string|null $endingBefore The ending before. Maximum length: 64 characters. Note: See documentation for details.
+     * @param string|null $endingBefore Return results before the cursor in the List response order. Use the first creditNoteId from the current page. Omit when using startingAfter. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -579,7 +579,7 @@ class AlipayCreditNoteInquireListRequest   extends AlipayRequest  implements Mod
     /**
      * Sets limit
      *
-     * @param int|null $limit The limit.
+     * @param int|null $limit Set the page size from 1 to 100. The maximum is 100 and the default is 20.
      *
      * @return self
      */
@@ -603,7 +603,7 @@ class AlipayCreditNoteInquireListRequest   extends AlipayRequest  implements Mod
     /**
      * Sets includeTotal
      *
-     * @param bool|null $includeTotal The include total.
+     * @param bool|null $includeTotal Set true to request the top-level totalCount when available. If false or omitted, totalCount is omitted.
      *
      * @return self
      */

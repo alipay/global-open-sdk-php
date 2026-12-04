@@ -334,7 +334,7 @@ class CreditNoteItem  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets creditNoteItemId
      *
-     * @param string|null $creditNoteItemId The credit note item ID. Maximum length: 64 characters.
+     * @param string|null $creditNoteItemId Item business ID Maximum length: 64 characters.
      *
      * @return self
      */
@@ -358,7 +358,7 @@ class CreditNoteItem  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets type
      *
-     * @param string|null $type The credit note item type. Maximum length: 32 characters.
+     * @param string|null $type INVOICE_LINE_ITEM or CUSTOM_LINE_ITEM Maximum length: 32 characters.
      *
      * @return self
      */
@@ -382,7 +382,7 @@ class CreditNoteItem  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets invoiceItemId
      *
-     * @param string|null $invoiceItemId The related invoice item ID. Omitted for a custom line item. Maximum length: 64 characters.
+     * @param string|null $invoiceItemId Referenced invoice item. Present for INVOICE_LINE_ITEM only. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -406,7 +406,7 @@ class CreditNoteItem  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets description
      *
-     * @param string|null $description The credit note item description. Maximum length: 256 characters.
+     * @param string|null $description On success, returns the saved description when available. Custom lines require a description at creation. Omitted when no description is available. Maximum length: 256 characters.
      *
      * @return self
      */
@@ -430,7 +430,7 @@ class CreditNoteItem  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets quantity
      *
-     * @param int|null $quantity The credited quantity.
+     * @param int|null $quantity Saved quantity when present; quantity pricing uses 1–2147483647 and invoice eligible-quantity limits. Custom unit pricing defaults to 1; amount-only lines may omit quantity.
      *
      * @return self
      */
