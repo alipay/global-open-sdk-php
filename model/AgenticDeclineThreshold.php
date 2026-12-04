@@ -299,7 +299,7 @@ class AgenticDeclineThreshold  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets currency
      *
-     * @param string|null $currency Authorization currency, using an ISO 4217 three-letter code. Required when declineThreshold is present. Required for applicable A+ mandate authorization.
+     * @param string|null $currency Authorization currency as an ISO 4217 three-letter code. Maximum length: 16 characters.
      *
      * @return self
      */
@@ -323,7 +323,7 @@ class AgenticDeclineThreshold  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets value
      *
-     * @param string|null $value Authorized amount as a positive integer string in the smallest currency unit, paired with currency. Zero, fractions, negative signs, exponents and separators are not allowed. Required for applicable A+ mandate authorization.
+     * @param string|null $value Authorized cumulative amount as a positive integer string in the smallest currency unit. Do not use zero, fractions, negatives, exponents, or separators. Maximum length: 16 characters.
      *
      * @return self
      */

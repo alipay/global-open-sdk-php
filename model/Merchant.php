@@ -57,7 +57,8 @@ class Merchant  implements ModelInterface, ArrayAccess, \JsonSerializable
         'numberOfTrades' => 'int',
         'accountLastModified' => '\Model\AccountLastModified',
         'merchantUrl' => 'string',
-        'merchantCountryCode' => 'string'
+        'merchantCountryCode' => 'string',
+        'merchantRegion' => 'string'
     ];
 
     /**
@@ -79,7 +80,8 @@ class Merchant  implements ModelInterface, ArrayAccess, \JsonSerializable
         'numberOfTrades' => null,
         'accountLastModified' => null,
         'merchantUrl' => null,
-        'merchantCountryCode' => null
+        'merchantCountryCode' => null,
+        'merchantRegion' => null
     ];
 
     /**
@@ -99,7 +101,8 @@ class Merchant  implements ModelInterface, ArrayAccess, \JsonSerializable
         'numberOfTrades' => true,
         'accountLastModified' => false,
         'merchantUrl' => false,
-        'merchantCountryCode' => false
+        'merchantCountryCode' => false,
+        'merchantRegion' => false
     ];
 
     /**
@@ -199,7 +202,8 @@ class Merchant  implements ModelInterface, ArrayAccess, \JsonSerializable
         'numberOfTrades' => 'numberOfTrades',
         'accountLastModified' => 'accountLastModified',
         'merchantUrl' => 'merchantUrl',
-        'merchantCountryCode' => 'merchantCountryCode'
+        'merchantCountryCode' => 'merchantCountryCode',
+        'merchantRegion' => 'merchantRegion'
     ];
 
     /**
@@ -219,7 +223,8 @@ class Merchant  implements ModelInterface, ArrayAccess, \JsonSerializable
         'numberOfTrades' => 'setNumberOfTrades',
         'accountLastModified' => 'setAccountLastModified',
         'merchantUrl' => 'setMerchantUrl',
-        'merchantCountryCode' => 'setMerchantCountryCode'
+        'merchantCountryCode' => 'setMerchantCountryCode',
+        'merchantRegion' => 'setMerchantRegion'
     ];
 
     /**
@@ -239,7 +244,8 @@ class Merchant  implements ModelInterface, ArrayAccess, \JsonSerializable
         'numberOfTrades' => 'getNumberOfTrades',
         'accountLastModified' => 'getAccountLastModified',
         'merchantUrl' => 'getMerchantUrl',
-        'merchantCountryCode' => 'getMerchantCountryCode'
+        'merchantCountryCode' => 'getMerchantCountryCode',
+        'merchantRegion' => 'getMerchantRegion'
     ];
 
     /**
@@ -311,6 +317,7 @@ class Merchant  implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('accountLastModified', $data ?? [], null);
         $this->setIfExists('merchantUrl', $data ?? [], null);
         $this->setIfExists('merchantCountryCode', $data ?? [], null);
+        $this->setIfExists('merchantRegion', $data ?? [], null);
 
             }
 
@@ -643,6 +650,30 @@ class Merchant  implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setMerchantCountryCode($merchantCountryCode)
     {
         $this->container['merchantCountryCode'] = $merchantCountryCode;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchantRegion
+     *
+     * @return string|null
+     */
+    public function getMerchantRegion()
+    {
+        return $this->container['merchantRegion'];
+    }
+
+    /**
+     * Sets merchantRegion
+     *
+     * @param string|null $merchantRegion Country or region where the merchant operates. Use an ISO 3166-1 alpha-2 two-letter code. Maximum length: 2 characters.
+     *
+     * @return self
+     */
+    public function setMerchantRegion($merchantRegion)
+    {
+        $this->container['merchantRegion'] = $merchantRegion;
 
         return $this;
     }

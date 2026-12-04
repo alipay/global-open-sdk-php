@@ -340,7 +340,7 @@ class AlipayCreateAuthenticationSessionResponse  implements ModelInterface, Arra
     /**
      * Sets normalUrl
      *
-     * @param string|null $normalUrl Authentication intermediate-page URL. Required when result.resultStatus=S.
+     * @param string|null $normalUrl URL of the user session page. Returned when session creation succeeds. Maximum length: 2048 characters.
      *
      * @return self
      */
@@ -364,7 +364,7 @@ class AlipayCreateAuthenticationSessionResponse  implements ModelInterface, Arra
     /**
      * Sets sdHash
      *
-     * @param string|null $sdHash Mastercard L2 mandate hash. Required when result.resultStatus=S for Mastercard IMMEDIATE/AUTONOMOUS. No separate length limit is specified; the total AMS message-size limit applies.
+     * @param string|null $sdHash L2 mandate hash generated under Mastercard Agent Pay.
      *
      * @return self
      */
@@ -388,7 +388,7 @@ class AlipayCreateAuthenticationSessionResponse  implements ModelInterface, Arra
     /**
      * Sets authenticationSessionExpiryTime
      *
-     * @param string|null $authenticationSessionExpiryTime Authentication session expiration time, required when result.resultStatus=S. If redirect is not completed by then, the session ends and authentication remains incomplete. Use a new authenticationRequestId to create a new session. Wire value is an RFC 3339 / ISO 8601 string with a timezone, up to 64 characters; it is not converted to a date object.
+     * @param string|null $authenticationSessionExpiryTime Authentication session expiration time as an ISO 8601 string with a timezone. Returned for S. After expiry, create a new session with a new authenticationRequestId. Maximum length: 64 characters.
      *
      * @return self
      */
