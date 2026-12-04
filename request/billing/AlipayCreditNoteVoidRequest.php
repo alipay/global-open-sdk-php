@@ -303,7 +303,7 @@ class AlipayCreditNoteVoidRequest   extends AlipayRequest  implements ModelInter
     /**
      * Sets creditNoteId
      *
-     * @param string $creditNoteId The credit note ID. Maximum length: 64 characters. Note: See documentation for details.
+     * @param string $creditNoteId Credit note ID to void. Must belong to the requesting merchant. A note that is already VOIDED cannot reverse the balance again. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -327,7 +327,7 @@ class AlipayCreditNoteVoidRequest   extends AlipayRequest  implements ModelInter
     /**
      * Sets reason
      *
-     * @param string|null $reason The reason for the status change. Maximum length: 512 characters.
+     * @param string|null $reason Optional free-text void reason, up to 512 characters. Billing accepts but does not save the supplied value; previously stored values remain unchanged.
      *
      * @return self
      */

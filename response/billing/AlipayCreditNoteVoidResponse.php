@@ -340,7 +340,7 @@ class AlipayCreditNoteVoidResponse  implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets creditNoteId
      *
-     * @param string|null $creditNoteId The credit note ID. Maximum length: 64 characters. Note: See documentation for details.
+     * @param string|null $creditNoteId Business ID of voided credit note. Returned when success. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -364,7 +364,7 @@ class AlipayCreditNoteVoidResponse  implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets status
      *
-     * @param string|null $status The current status. Maximum length: 32 characters. Note: See documentation for details.
+     * @param string|null $status VOIDED — terminal cancelled state. Returned when success. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -388,7 +388,7 @@ class AlipayCreditNoteVoidResponse  implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets voidedAt
      *
-     * @param string|null $voidedAt The voided at. Maximum length: 29 characters. Note: See documentation for details.
+     * @param string|null $voidedAt ISO 8601 timestamp with timezone offset. Returned when success. Maximum length: 29 characters.
      *
      * @return self
      */

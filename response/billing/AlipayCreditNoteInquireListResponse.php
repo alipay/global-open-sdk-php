@@ -343,7 +343,7 @@ class AlipayCreditNoteInquireListResponse  implements ModelInterface, ArrayAcces
     /**
      * Sets hasMore
      *
-     * @param bool $hasMore The has more.
+     * @param bool $hasMore On success, true when another matching note exists beyond the current page in the requested direction. False when that direction is exhausted. Read the result envelope on failure or unknown outcome.
      *
      * @return self
      */
@@ -367,7 +367,7 @@ class AlipayCreditNoteInquireListResponse  implements ModelInterface, ArrayAcces
     /**
      * Sets totalCount
      *
-     * @param int|null $totalCount The total number of records. Note: See documentation for details.
+     * @param int|null $totalCount Matching count when includeTotal=true and available; may be omitted on an empty merchant-wide page. Wire int64, supported 0–2147483647.
      *
      * @return self
      */
@@ -391,7 +391,7 @@ class AlipayCreditNoteInquireListResponse  implements ModelInterface, ArrayAcces
     /**
      * Sets list
      *
-     * @param \model\CreditNoteSummary[]|null $list The list. Note: See documentation for details.
+     * @param \model\CreditNoteSummary[]|null $list Returned on S. An empty or out-of-range page returns an empty array.
      *
      * @return self
      */

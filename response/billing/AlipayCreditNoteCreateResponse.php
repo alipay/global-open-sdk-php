@@ -452,7 +452,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets creditNoteId
      *
-     * @param string|null $creditNoteId The credit note ID. Maximum length: 64 characters. Note: See documentation for details.
+     * @param string|null $creditNoteId Business ID of the created credit note. Returned when result=S. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -476,7 +476,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets creditNoteRequestId
      *
-     * @param string|null $creditNoteRequestId The credit note request id. Maximum length: 64 characters. Note: See documentation for details.
+     * @param string|null $creditNoteRequestId Echo of the request idempotency key. Returned when result=S. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -500,7 +500,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets invoiceId
      *
-     * @param string|null $invoiceId The invoice ID. Maximum length: 64 characters. Note: See documentation for details.
+     * @param string|null $invoiceId Echo of the invoice ID. Returned when result=S. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -524,7 +524,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets type
      *
-     * @param string|null $type The type. Maximum length: 32 characters. Note: See documentation for details.
+     * @param string|null $type Echo of request type. Enum: PRE_PAYMENT, POST_PAYMENT. Returned when result=S. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -548,7 +548,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets status
      *
-     * @param string|null $status The current status. Maximum length: 32 characters. Note: See documentation for details.
+     * @param string|null $status Saved state on successful Create/replay: ISSUED, PROCESSING, REFUNDED, or REFUND_FAILED. Create replay of VOIDED or REFUND_FAILED is rejected; inquiry/void share VOIDED. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -572,7 +572,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets customerId
      *
-     * @param string|null $customerId The unique ID assigned by Antom to identify a customer. Maximum length: 64 characters. Note: See documentation for details.
+     * @param string|null $customerId Customer ID the credit note belongs to (derived from invoice). Returned when result=S. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -644,7 +644,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets refundStatus
      *
-     * @param string|null $refundStatus The refund status. Maximum length: 32 characters. Note: See documentation for details.
+     * @param string|null $refundStatus Saved refund progress when available for refund-bearing POST_PAYMENT; may be absent before submission. PRE_PAYMENT uses NOT_APPLICABLE; note-only POST_PAYMENT has no progress. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -668,7 +668,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets refundId
      *
-     * @param string|null $refundId The refund id. Maximum length: 64 characters. Note: See documentation for details.
+     * @param string|null $refundId On success, returns the saved payment-system refund reference when available. Omitted before that, and for note-only POST_PAYMENT and PRE_PAYMENT. A reference alone does not prove refund success. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -692,7 +692,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets reason
      *
-     * @param string|null $reason The reason for the status change. Maximum length: 32 characters. Note: See documentation for details.
+     * @param string|null $reason Echo of request reason. Returned when result=S and reason provided in request. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -716,7 +716,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets reasonDescription
      *
-     * @param string|null $reasonDescription The detailed description of the reason. Maximum length: 512 characters. Note: See documentation for details.
+     * @param string|null $reasonDescription Echo of request reasonDescription. Returned when result=S and reasonDescription provided in request. Maximum length: 512 characters.
      *
      * @return self
      */
@@ -740,7 +740,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets refundDestination
      *
-     * @param string|null $refundDestination The refund destination. Maximum length: 32 characters. Note: See documentation for details.
+     * @param string|null $refundDestination Echoes REFUND when supplied in the accepted request. May be absent for an amount-only refund request; response omission does not mean no refund was requested. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -764,7 +764,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets items
      *
-     * @param \model\CreditNoteItem[]|null $items The credit note items returned when the credit note is created successfully.
+     * @param \model\CreditNoteItem[]|null $items Array of up to 100 items. An empty array or an omitted optional field represents no lines. Explicit null is outside the schema.
      *
      * @return self
      */
@@ -788,7 +788,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets memo
      *
-     * @param string|null $memo The memo. Maximum length: 512 characters. Note: See documentation for details.
+     * @param string|null $memo On success, returns the saved customer-facing PDF memo when supplied. Omitted otherwise. Maximum length: 512 characters.
      *
      * @return self
      */
@@ -812,7 +812,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets effectiveDate
      *
-     * @param string|null $effectiveDate The effective date. Note: See documentation for details.
+     * @param string|null $effectiveDate Effective date of the credit note (ISO 8601 in UTC, for example, 2026-06-04T00:00:00Z). Returned when result=S.
      *
      * @return self
      */
@@ -836,7 +836,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets issuedAt
      *
-     * @param string|null $issuedAt The issued at. Maximum length: 29 characters. Note: See documentation for details.
+     * @param string|null $issuedAt Timestamp when credit note transitioned to ISSUED. Returned when result=S. Maximum length: 29 characters.
      *
      * @return self
      */
@@ -860,7 +860,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets refundedAt
      *
-     * @param string|null $refundedAt The refunded at. Maximum length: 29 characters. Note: See documentation for details.
+     * @param string|null $refundedAt Timestamp when refund was confirmed. Present when status=REFUNDED. Maximum length: 29 characters.
      *
      * @return self
      */
@@ -884,7 +884,7 @@ class AlipayCreditNoteCreateResponse  implements ModelInterface, ArrayAccess, \J
     /**
      * Sets createdAt
      *
-     * @param string|null $createdAt The created at. Note: See documentation for details.
+     * @param string|null $createdAt Creation timestamp. Returned when result=S.
      *
      * @return self
      */
