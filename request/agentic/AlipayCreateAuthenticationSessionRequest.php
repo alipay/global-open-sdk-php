@@ -53,9 +53,10 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
         'paymentMethod' => '\Model\AgenticPaymentMethod',
         'purchaseType' => 'string',
         'mandate' => '\Model\AgenticMandate',
-        'countryCode' => 'string',
         'redirectUrl' => 'string',
-        'env' => '\Model\Env'
+        'env' => '\Model\Env',
+        'userRegion' => 'string',
+        'authenticationNotificationUrl' => 'string'
     ];
 
     /**
@@ -73,9 +74,10 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
         'paymentMethod' => null,
         'purchaseType' => null,
         'mandate' => null,
-        'countryCode' => null,
         'redirectUrl' => null,
-        'env' => null
+        'env' => null,
+        'userRegion' => null,
+        'authenticationNotificationUrl' => null
     ];
 
     /**
@@ -91,9 +93,10 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
         'paymentMethod' => false,
         'purchaseType' => false,
         'mandate' => false,
-        'countryCode' => false,
         'redirectUrl' => false,
-        'env' => false
+        'env' => false,
+        'userRegion' => false,
+        'authenticationNotificationUrl' => false
     ];
 
     /**
@@ -189,9 +192,10 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
         'paymentMethod' => 'paymentMethod',
         'purchaseType' => 'purchaseType',
         'mandate' => 'mandate',
-        'countryCode' => 'countryCode',
         'redirectUrl' => 'redirectUrl',
-        'env' => 'env'
+        'env' => 'env',
+        'userRegion' => 'userRegion',
+        'authenticationNotificationUrl' => 'authenticationNotificationUrl'
     ];
 
     /**
@@ -207,9 +211,10 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
         'paymentMethod' => 'setPaymentMethod',
         'purchaseType' => 'setPurchaseType',
         'mandate' => 'setMandate',
-        'countryCode' => 'setCountryCode',
         'redirectUrl' => 'setRedirectUrl',
-        'env' => 'setEnv'
+        'env' => 'setEnv',
+        'userRegion' => 'setUserRegion',
+        'authenticationNotificationUrl' => 'setAuthenticationNotificationUrl'
     ];
 
     /**
@@ -225,9 +230,10 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
         'paymentMethod' => 'getPaymentMethod',
         'purchaseType' => 'getPurchaseType',
         'mandate' => 'getMandate',
-        'countryCode' => 'getCountryCode',
         'redirectUrl' => 'getRedirectUrl',
-        'env' => 'getEnv'
+        'env' => 'getEnv',
+        'userRegion' => 'getUserRegion',
+        'authenticationNotificationUrl' => 'getAuthenticationNotificationUrl'
     ];
 
     /**
@@ -294,9 +300,10 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
         $this->setIfExists('paymentMethod', $data ?? [], null);
         $this->setIfExists('purchaseType', $data ?? [], null);
         $this->setIfExists('mandate', $data ?? [], null);
-        $this->setIfExists('countryCode', $data ?? [], null);
         $this->setIfExists('redirectUrl', $data ?? [], null);
         $this->setIfExists('env', $data ?? [], null);
+        $this->setIfExists('userRegion', $data ?? [], null);
+        $this->setIfExists('authenticationNotificationUrl', $data ?? [], null);
 
          $this->setPath("/ams/api/v1/agenticPayment/createAuthenticationSession"); 
     }
@@ -401,7 +408,7 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
     /**
      * Sets userLoginId
      *
-     * @param string $userLoginId An opaque user identifier within the merchant scope. Do not include unnecessary personal information.
+     * @param string $userLoginId Email address of the user. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -449,7 +456,7 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
     /**
      * Sets bindOnAuthorize
      *
-     * @param bool|null $bindOnAuthorize Whether to bind a payment method during this authorization. true means authorize and bind; false or omission means authorize only (default false). When true, paymentMethod.paymentMethodId may be omitted and the page selects or collects the payment method.
+     * @param bool|null $bindOnAuthorize Whether to bind a payment method during authorization. Only A+ payment methods support this option.
      *
      * @return self
      */
@@ -497,7 +504,7 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
     /**
      * Sets purchaseType
      *
-     * @param string $purchaseType Purchase mode: IMMEDIATE (in-session purchase) or AUTONOMOUS (delegated purchase). RECURRING is reserved and unsupported; it returns PARAM_ILLEGAL/F without creating a session. Supported values (case-sensitive): IMMEDIATE, AUTONOMOUS.
+     * @param string $purchaseType Purchase type: IMMEDIATE for an in-session transaction or AUTONOMOUS for a delegated purchase. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -533,30 +540,6 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
     }
 
     /**
-     * Gets countryCode
-     *
-     * @return string|null
-     */
-    public function getCountryCode()
-    {
-        return $this->container['countryCode'];
-    }
-
-    /**
-     * Sets countryCode
-     *
-     * @param string|null $countryCode Country or region code. Use an uppercase ISO 3166-1 alpha-2 two-letter code when provided.
-     *
-     * @return self
-     */
-    public function setCountryCode($countryCode)
-    {
-        $this->container['countryCode'] = $countryCode;
-
-        return $this;
-    }
-
-    /**
      * Gets redirectUrl
      *
      * @return string|null
@@ -569,7 +552,7 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
     /**
      * Sets redirectUrl
      *
-     * @param string|null $redirectUrl URL to which the user is redirected after completing the session.
+     * @param string|null $redirectUrl URL to redirect the user to after completing the session. Maximum length: 2048 characters.
      *
      * @return self
      */
@@ -600,6 +583,54 @@ class AlipayCreateAuthenticationSessionRequest   extends AlipayRequest  implemen
     public function setEnv($env)
     {
         $this->container['env'] = $env;
+
+        return $this;
+    }
+
+    /**
+     * Gets userRegion
+     *
+     * @return string|null
+     */
+    public function getUserRegion()
+    {
+        return $this->container['userRegion'];
+    }
+
+    /**
+     * Sets userRegion
+     *
+     * @param string|null $userRegion User country or region as an uppercase ISO 3166-1 alpha-2 two-letter code. Maximum length: 2 characters.
+     *
+     * @return self
+     */
+    public function setUserRegion($userRegion)
+    {
+        $this->container['userRegion'] = $userRegion;
+
+        return $this;
+    }
+
+    /**
+     * Gets authenticationNotificationUrl
+     *
+     * @return string|null
+     */
+    public function getAuthenticationNotificationUrl()
+    {
+        return $this->container['authenticationNotificationUrl'];
+    }
+
+    /**
+     * Sets authenticationNotificationUrl
+     *
+     * @param string|null $authenticationNotificationUrl HTTPS URL for authorization-result notifications. If omitted, obtain the result through inquireAuthentication. Maximum length: 2048 characters.
+     *
+     * @return self
+     */
+    public function setAuthenticationNotificationUrl($authenticationNotificationUrl)
+    {
+        $this->container['authenticationNotificationUrl'] = $authenticationNotificationUrl;
 
         return $this;
     }

@@ -358,7 +358,7 @@ class AgenticMandateIntent  implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets effectiveFromTime
      *
-     * @param string|null $effectiveFromTime Intent start time. Required for AUTONOMOUS authorization with recurrence or agent_recurrence time constraints. This does not imply support for purchaseType=RECURRING. Wire value is an RFC 3339 / ISO 8601 string with a timezone, up to 64 characters; it is not converted to a date object.
+     * @param string|null $effectiveFromTime Start time of the intent as an ISO 8601 string with a timezone. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -382,7 +382,7 @@ class AgenticMandateIntent  implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets effectiveUntilTime
      *
-     * @param string|null $effectiveUntilTime CreateBindingSession: Intent expiration time. Must be later than the current time. Required for applicable A+ mandate bind-and-authorize scenarios. Wire value is an RFC 3339 / ISO 8601 string with a timezone, up to 64 characters; it is not converted to a date object. CreateAuthenticationSession: Intent expiration time. Must be later than the current time. Must also be later than effectiveFromTime. Required for applicable Visa and A+ mandate scenarios; for Mastercard recurrence it applies when the source authorization contains an end time. Wire value is an RFC 3339 / ISO 8601 string with a timezone, up to 64 characters; it is not converted to a date object.
+     * @param string|null $effectiveUntilTime Expiration time of the intent as an ISO 8601 string with a timezone. It must be later than the current time. Maximum length: 64 characters.
      *
      * @return self
      */
@@ -430,7 +430,7 @@ class AgenticMandateIntent  implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets allowedMerchant
      *
-     * @param \model\Merchant[]|null $allowedMerchant Allowed merchants for autonomous authorization. Must not be an empty array when supplied. Deduplicate by referenceMerchantId or normalized domain. No separate item-count limit is specified; the total AMS message-size limit applies.
+     * @param \model\Merchant[]|null $allowedMerchant Allowed merchants for autonomous authorization. Do not supply an empty array. Deduplicate by referenceMerchantId or normalized domain.
      *
      * @return self
      */
@@ -454,7 +454,7 @@ class AgenticMandateIntent  implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets consumerPrompt
      *
-     * @param string|null $consumerPrompt Original user intent. Required for the applicable A+ mandate authorization scenario. The documented maximum length is 1M; the document does not define its exact numeric value or whether it counts characters or bytes. No numeric maxLength is imposed here.
+     * @param string|null $consumerPrompt Original intent provided by the user. Maximum length: 4096 characters.
      *
      * @return self
      */
@@ -478,7 +478,7 @@ class AgenticMandateIntent  implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets intentDesc
      *
-     * @param string|null $intentDesc CreateBindingSession: Structured authorization summary produced by the caller. Required for applicable A+ mandate bind-and-authorize scenarios. CreateAuthenticationSession: Structured authorization summary produced by the caller. Required for Visa initiatePurchaseInstruction; optional for its composite path when the source authorization contains a description. For Mastercard, optional when the source intent has a description. Not consumed by A+, whose original expression uses consumerPrompt.
+     * @param string|null $intentDesc Summary of the user authorization intent. Maximum length: 2048 characters.
      *
      * @return self
      */
