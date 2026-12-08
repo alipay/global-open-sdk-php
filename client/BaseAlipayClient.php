@@ -78,7 +78,7 @@ abstract class BaseAlipayClient
         $path = $request->getPath();
         $keyVersion = $request->getKeyVersion();
         $reqTime = date(DATE_ISO8601);
-        $reqBody = json_encode($request);
+        $reqBody = PayDeclarationSerializer::encode($request);
 
         $signValue = $this->genSignValue($httpMethod, $path, $clientId, $reqTime, $reqBody);
         $baseHeaders = $this->buildBaseHeader($reqTime, $clientId, $keyVersion, $signValue);
@@ -141,7 +141,7 @@ abstract class BaseAlipayClient
         $path = $request->getPath();
         $keyVersion = $request->getKeyVersion();
         $reqTime = date(DATE_ISO8601);
-        $reqBody = json_encode($request);
+        $reqBody = PayDeclarationSerializer::encode($request);
 
         $signValue = $this->genSignValue($httpMethod, $path, $clientId, $reqTime, $reqBody);
         $baseHeaders = $this->buildBaseHeader($reqTime, $clientId, $keyVersion, $signValue);

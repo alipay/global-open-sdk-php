@@ -121,7 +121,7 @@ class Order  implements ModelInterface, ArrayAccess, \JsonSerializable
         'transit' => false,
         'lodging' => false,
         'gaming' => false,
-        'needDeclaration' => false,
+        'needDeclaration' => true,
         'declaration' => false,
         'orderType' => false,
         'taxCalculationId' => false,
@@ -814,6 +814,16 @@ class Order  implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function setNeedDeclaration($needDeclaration)
     {
+        if (is_null($needDeclaration)) {
+            array_push($this->openAPINullablesSetToNull, 'needDeclaration');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('needDeclaration', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
         $this->container['needDeclaration'] = $needDeclaration;
 
         return $this;

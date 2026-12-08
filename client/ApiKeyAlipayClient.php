@@ -42,7 +42,7 @@ class ApiKeyAlipayClient
             'Content-Type:application/json; charset=UTF-8',
             'User-Agent:' . SdkVersion::userAgent(),
         ], ApiKeyAuth::extraHeaders($extraHeaders));
-        $body = json_encode($request);
+        $body = PayDeclarationSerializer::encode($request);
         if ($body === false) {
             throw new \Exception('Failed to serialize request JSON');
         }
