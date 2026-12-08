@@ -96,9 +96,9 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static $openAPINullables = [
-        'preferredLocales' => false,
-        'businessName' => false,
-        'buyerType' => false,
+        'preferredLocales' => true,
+        'businessName' => true,
+        'buyerType' => true,
         'referenceBuyerId' => false,
         'buyerName' => false,
         'buyerPhoneNo' => false,
@@ -397,12 +397,22 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets preferredLocales
      *
-     * @param string[]|null $preferredLocales Ordered PDF-language preferences for createPaymentSession. Omitted, null, empty or unsupported preferences use English. Does not read or update customer preferences or select Checkout UI or email language. Omit in APIs that do not document support.
+     * @param string[]|null $preferredLocales Ordered PDF-language preferences for createPaymentSession. Match BCP 47 tags in order using exact, case-insensitive matching. Skip unsupported tags without inferring regional variants. Duplicates are allowed. Omitted, null, empty, or unmatched preferences use English. At most 5 tags, 64 ASCII characters per tag, and 256 UTF-8 bytes for the complete JSON array. Reject malformed, null, or blank members. Does not read or update customer preferences or select Checkout UI or email language. Omit in APIs that do not document support.
      *
      * @return self
      */
     public function setPreferredLocales($preferredLocales)
     {
+        if (is_null($preferredLocales)) {
+            array_push($this->openAPINullablesSetToNull, 'preferredLocales');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('preferredLocales', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
         $this->container['preferredLocales'] = $preferredLocales;
 
         return $this;
@@ -421,12 +431,22 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets businessName
      *
-     * @param string|null $businessName Business name for createPaymentSession. Required when buyerType is B. Not persisted by asynchronous Billing customer resolution. Omit in APIs that do not document support.
+     * @param string|null $businessName Business name for createPaymentSession. Required and nonblank when buyerType is B. For C, including the default, omit or send null; non-null values are rejected. Omission or null does not clear a customer profile. Not persisted by asynchronous Billing customer resolution. Omit in APIs that do not document support.
      *
      * @return self
      */
     public function setBusinessName($businessName)
     {
+        if (is_null($businessName)) {
+            array_push($this->openAPINullablesSetToNull, 'businessName');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('businessName', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
         $this->container['businessName'] = $businessName;
 
         return $this;
@@ -445,12 +465,22 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets buyerType
      *
-     * @param string|null $buyerType Optional buyer type for createPaymentSession: B (business) or C (consumer). No default. Omit in APIs that do not document support.
+     * @param string|null $buyerType Optional buyer type for createPaymentSession: B (business) or C (consumer). The server defaults to C when omitted or null in the enabled scope. Omit in APIs that do not document support.
      *
      * @return self
      */
     public function setBuyerType($buyerType)
     {
+        if (is_null($buyerType)) {
+            array_push($this->openAPINullablesSetToNull, 'buyerType');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('buyerType', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
         $this->container['buyerType'] = $buyerType;
 
         return $this;

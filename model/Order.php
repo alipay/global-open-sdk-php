@@ -106,7 +106,7 @@ class Order  implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static $openAPINullables = [
-        'sendReceipt' => false,
+        'sendReceipt' => true,
         'referenceOrderId' => false,
         'orderDescription' => false,
         'orderAmount' => false,
@@ -438,12 +438,22 @@ class Order  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets sendReceipt
      *
-     * @param bool|null $sendReceipt For createPaymentSession, false suppresses automatic receipt email only. True, null or omission retain the existing eligible post-payment email rules. Does not suppress receipt PDF creation or guarantee email delivery. Omit in APIs that do not document support.
+     * @param bool|null $sendReceipt For createPaymentSession, JSON boolean false suppresses automatic receipt email only; quoted strings are invalid. True, null, or omission retains existing email rules and recipient requirements. Payment and PDF creation are unchanged. Supply only in the enabled merchant, site, and environment. Omit in APIs that do not document support.
      *
      * @return self
      */
     public function setSendReceipt($sendReceipt)
     {
+        if (is_null($sendReceipt)) {
+            array_push($this->openAPINullablesSetToNull, 'sendReceipt');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('sendReceipt', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
         $this->container['sendReceipt'] = $sendReceipt;
 
         return $this;
