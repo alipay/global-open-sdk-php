@@ -517,7 +517,7 @@ class TaxTransaction  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets taxDate
      *
-     * @param string $taxDate The tax date. Maximum length: 32 characters.
+     * @param string $taxDate The tax date. For Tax Only TRANSACTION rows, this is the original calculation time. For REVERSAL rows, this is tax reversal creation time and may differ from refundedTime. Maximum length: 32 characters.
      *
      * @return self
      */
@@ -541,7 +541,7 @@ class TaxTransaction  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets postedAt
      *
-     * @param string|null $postedAt The time when the tax transaction was posted. Maximum length: 32 characters. Note: See documentation for details.
+     * @param string|null $postedAt For Tax Only transactions, postedAt is the ISO 8601 timestamp of the last update to the transaction mapping. It is returned only when status is RECORDED. The confirmation receipt's confirmedTime records when Antom created the successful receipt and can differ from postedAt.
      *
      * @return self
      */
