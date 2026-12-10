@@ -1,0 +1,22 @@
+model/MerchantSubscriptionInfo.php
+  h_1d8ed0d44d1cfd 1-411
+request/billing/AlipayInvoiceCreateViewLinkRequest.php
+  h_1d8ed0d44d1cfd 51-52,65-66,77-78,169-170,181-182,193-194,256-257,353-377,381,383,387,389,393,395-405
+request/pay/AlipayPayRequest.php
+  h_1d8ed0d44d1cfd 80-81,123-124,164-165,285-286,326-327,367-368,460,1298-1321
+request/pay/AlipayPaymentSessionRequest.php
+  h_1d8ed0d44d1cfd 84-85,131-132,176-177,301-302,346-347,391-392,488,1416-1439
+response/billing/AlipayInvoiceCreateViewLinkResponse.php
+  h_1d8ed0d44d1cfd 391
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "22cb54f2227a1803fe02279bc3c5260c5567f379",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
