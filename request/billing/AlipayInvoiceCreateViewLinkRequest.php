@@ -48,7 +48,8 @@ class AlipayInvoiceCreateViewLinkRequest   extends AlipayRequest  implements Mod
     protected static $openAPITypes = [
         'invoiceId' => 'string',
         'invoiceRequestId' => 'string',
-        'linkExpiryDays' => 'int'
+        'paymentId' => 'string',
+        'linkExpiryMinutes' => 'int'
     ];
 
     /**
@@ -61,7 +62,8 @@ class AlipayInvoiceCreateViewLinkRequest   extends AlipayRequest  implements Mod
     protected static $openAPIFormats = [
         'invoiceId' => null,
         'invoiceRequestId' => null,
-        'linkExpiryDays' => null
+        'paymentId' => null,
+        'linkExpiryMinutes' => null
     ];
 
     /**
@@ -72,7 +74,8 @@ class AlipayInvoiceCreateViewLinkRequest   extends AlipayRequest  implements Mod
     protected static $openAPINullables = [
         'invoiceId' => false,
         'invoiceRequestId' => false,
-        'linkExpiryDays' => true
+        'paymentId' => false,
+        'linkExpiryMinutes' => true
     ];
 
     /**
@@ -163,7 +166,8 @@ class AlipayInvoiceCreateViewLinkRequest   extends AlipayRequest  implements Mod
     protected static $attributeMap = [
         'invoiceId' => 'invoiceId',
         'invoiceRequestId' => 'invoiceRequestId',
-        'linkExpiryDays' => 'linkExpiryDays'
+        'paymentId' => 'paymentId',
+        'linkExpiryMinutes' => 'linkExpiryMinutes'
     ];
 
     /**
@@ -174,7 +178,8 @@ class AlipayInvoiceCreateViewLinkRequest   extends AlipayRequest  implements Mod
     protected static $setters = [
         'invoiceId' => 'setInvoiceId',
         'invoiceRequestId' => 'setInvoiceRequestId',
-        'linkExpiryDays' => 'setLinkExpiryDays'
+        'paymentId' => 'setPaymentId',
+        'linkExpiryMinutes' => 'setLinkExpiryMinutes'
     ];
 
     /**
@@ -185,7 +190,8 @@ class AlipayInvoiceCreateViewLinkRequest   extends AlipayRequest  implements Mod
     protected static $getters = [
         'invoiceId' => 'getInvoiceId',
         'invoiceRequestId' => 'getInvoiceRequestId',
-        'linkExpiryDays' => 'getLinkExpiryDays'
+        'paymentId' => 'getPaymentId',
+        'linkExpiryMinutes' => 'getLinkExpiryMinutes'
     ];
 
     /**
@@ -247,7 +253,8 @@ class AlipayInvoiceCreateViewLinkRequest   extends AlipayRequest  implements Mod
     {
         $this->setIfExists('invoiceId', $data ?? [], null);
         $this->setIfExists('invoiceRequestId', $data ?? [], null);
-        $this->setIfExists('linkExpiryDays', $data ?? [], null);
+        $this->setIfExists('paymentId', $data ?? [], null);
+        $this->setIfExists('linkExpiryMinutes', $data ?? [], null);
 
          $this->setPath("/ams/api/v1/billing/invoice/createViewLink"); 
     }
@@ -343,25 +350,59 @@ class AlipayInvoiceCreateViewLinkRequest   extends AlipayRequest  implements Mod
     }
 
     /**
-     * Gets linkExpiryDays
+     * Gets paymentId
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getLinkExpiryDays()
+    public function getPaymentId()
     {
-        return $this->container['linkExpiryDays'];
+        return $this->container['paymentId'];
     }
 
     /**
-     * Sets linkExpiryDays
+     * Sets paymentId
      *
-     * @param int|null $linkExpiryDays Number of days until the link expires. Defaults to 7 days if not provided. Cannot be zero or negative. Range: 1-365. Can be null (defaults to 7).
+     * @param string|null $paymentId The Antom payment ID for invoice lookup, up to 64 characters. Use it alone, without invoiceId or invoiceRequestId. Omission retains the existing invoice lookup rules.
      *
      * @return self
      */
-    public function setLinkExpiryDays($linkExpiryDays)
+    public function setPaymentId($paymentId)
     {
-        $this->container['linkExpiryDays'] = $linkExpiryDays;
+        $this->container['paymentId'] = $paymentId;
+
+        return $this;
+    }
+
+    /**
+     * Gets linkExpiryMinutes
+     *
+     * @return int|null
+     */
+    public function getLinkExpiryMinutes()
+    {
+        return $this->container['linkExpiryMinutes'];
+    }
+
+    /**
+     * Sets linkExpiryMinutes
+     *
+     * @param int|null $linkExpiryMinutes Maximum link lifetime from generation, in minutes (1-1440). Omission or JSON null uses 1440 minutes. Invoice expiry can shorten it; expiresAt reports the actual cutoff.
+     *
+     * @return self
+     */
+    public function setLinkExpiryMinutes($linkExpiryMinutes)
+    {
+        if (is_null($linkExpiryMinutes)) {
+            array_push($this->openAPINullablesSetToNull, 'linkExpiryMinutes');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('linkExpiryMinutes', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['linkExpiryMinutes'] = $linkExpiryMinutes;
 
         return $this;
     }

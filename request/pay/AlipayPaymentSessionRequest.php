@@ -81,7 +81,8 @@ class AlipayPaymentSessionRequest   extends AlipayRequest  implements ModelInter
         'paymentExpiryTime' => 'string',
         'subscription' => '\Model\BillingSubscription',
         'automaticTax' => '\Model\AutomaticTax',
-        'invoiceCreation' => '\Model\PaymentSessionInvoiceCreation'
+        'invoiceCreation' => '\Model\PaymentSessionInvoiceCreation',
+        'merchantSubscriptionInfo' => '\Model\MerchantSubscriptionInfo'
     ];
 
     /**
@@ -127,7 +128,8 @@ class AlipayPaymentSessionRequest   extends AlipayRequest  implements ModelInter
         'paymentExpiryTime' => null,
         'subscription' => null,
         'automaticTax' => null,
-        'invoiceCreation' => null
+        'invoiceCreation' => null,
+        'merchantSubscriptionInfo' => null
     ];
 
     /**
@@ -171,7 +173,8 @@ class AlipayPaymentSessionRequest   extends AlipayRequest  implements ModelInter
         'paymentExpiryTime' => false,
         'subscription' => false,
         'automaticTax' => false,
-        'invoiceCreation' => false
+        'invoiceCreation' => false,
+        'merchantSubscriptionInfo' => false
     ];
 
     /**
@@ -295,7 +298,8 @@ class AlipayPaymentSessionRequest   extends AlipayRequest  implements ModelInter
         'paymentExpiryTime' => 'paymentExpiryTime',
         'subscription' => 'subscription',
         'automaticTax' => 'automaticTax',
-        'invoiceCreation' => 'invoiceCreation'
+        'invoiceCreation' => 'invoiceCreation',
+        'merchantSubscriptionInfo' => 'merchantSubscriptionInfo'
     ];
 
     /**
@@ -339,7 +343,8 @@ class AlipayPaymentSessionRequest   extends AlipayRequest  implements ModelInter
         'paymentExpiryTime' => 'setPaymentExpiryTime',
         'subscription' => 'setSubscription',
         'automaticTax' => 'setAutomaticTax',
-        'invoiceCreation' => 'setInvoiceCreation'
+        'invoiceCreation' => 'setInvoiceCreation',
+        'merchantSubscriptionInfo' => 'setMerchantSubscriptionInfo'
     ];
 
     /**
@@ -383,7 +388,8 @@ class AlipayPaymentSessionRequest   extends AlipayRequest  implements ModelInter
         'paymentExpiryTime' => 'getPaymentExpiryTime',
         'subscription' => 'getSubscription',
         'automaticTax' => 'getAutomaticTax',
-        'invoiceCreation' => 'getInvoiceCreation'
+        'invoiceCreation' => 'getInvoiceCreation',
+        'merchantSubscriptionInfo' => 'getMerchantSubscriptionInfo'
     ];
 
     /**
@@ -479,6 +485,7 @@ class AlipayPaymentSessionRequest   extends AlipayRequest  implements ModelInter
         $this->setIfExists('subscription', $data ?? [], null);
         $this->setIfExists('automaticTax', $data ?? [], null);
         $this->setIfExists('invoiceCreation', $data ?? [], null);
+        $this->setIfExists('merchantSubscriptionInfo', $data ?? [], null);
 
          $this->setPath("/ams/api/v1/payments/createPaymentSession"); 
     }
@@ -1403,6 +1410,30 @@ class AlipayPaymentSessionRequest   extends AlipayRequest  implements ModelInter
     public function setInvoiceCreation($invoiceCreation)
     {
         $this->container['invoiceCreation'] = $invoiceCreation;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchantSubscriptionInfo
+     *
+     * @return \model\MerchantSubscriptionInfo|null
+     */
+    public function getMerchantSubscriptionInfo()
+    {
+        return $this->container['merchantSubscriptionInfo'];
+    }
+
+    /**
+     * Sets merchantSubscriptionInfo
+     *
+     * @param \model\MerchantSubscriptionInfo|null $merchantSubscriptionInfo merchantSubscriptionInfo
+     *
+     * @return self
+     */
+    public function setMerchantSubscriptionInfo($merchantSubscriptionInfo)
+    {
+        $this->container['merchantSubscriptionInfo'] = $merchantSubscriptionInfo;
 
         return $this;
     }
