@@ -388,7 +388,7 @@ class AlipayInvoiceCreateViewLinkResponse  implements ModelInterface, ArrayAcces
     /**
      * Sets expiresAt
      *
-     * @param string|null $expiresAt ISO 8601 absolute timestamp indicating when the token and view link expire. Calculated as `requestProcessingTime + (linkExpiryDays x 86400 seconds)`, then rounded up to the start of the following UTC day. When `linkExpiryDays` is not provided, the default of 7 days is used. Returned only when result.resultCode is SUCCESS. Maximum length: 29 characters.
+     * @param string|null $expiresAt ISO 8601 timestamp of actual token and link expiry. Uses the earlier of generation time plus linkExpiryMinutes (1440 when omitted or null) and invoice expiry. Returned only on SUCCESS. Maximum length: 29 characters.
      *
      * @return self
      */
