@@ -78,7 +78,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'subscriptionId' => 'string',
         'locale' => 'string',
         'invoiceCreation' => '\Model\PayInvoiceCreation',
-        'merchantSubscriptionInfo' => '\Model\MerchantSubscriptionInfo'
+        'merchantSubscriptionInfo' => '\Model\MerchantSubscriptionInfo',
+        'subscription' => '\Model\InlinePaySubscription'
     ];
 
     /**
@@ -121,7 +122,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'subscriptionId' => null,
         'locale' => null,
         'invoiceCreation' => null,
-        'merchantSubscriptionInfo' => null
+        'merchantSubscriptionInfo' => null,
+        'subscription' => null
     ];
 
     /**
@@ -162,7 +164,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'subscriptionId' => false,
         'locale' => false,
         'invoiceCreation' => false,
-        'merchantSubscriptionInfo' => false
+        'merchantSubscriptionInfo' => false,
+        'subscription' => false
     ];
 
     /**
@@ -283,7 +286,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'subscriptionId' => 'subscriptionId',
         'locale' => 'locale',
         'invoiceCreation' => 'invoiceCreation',
-        'merchantSubscriptionInfo' => 'merchantSubscriptionInfo'
+        'merchantSubscriptionInfo' => 'merchantSubscriptionInfo',
+        'subscription' => 'subscription'
     ];
 
     /**
@@ -324,7 +328,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'subscriptionId' => 'setSubscriptionId',
         'locale' => 'setLocale',
         'invoiceCreation' => 'setInvoiceCreation',
-        'merchantSubscriptionInfo' => 'setMerchantSubscriptionInfo'
+        'merchantSubscriptionInfo' => 'setMerchantSubscriptionInfo',
+        'subscription' => 'setSubscription'
     ];
 
     /**
@@ -365,7 +370,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'subscriptionId' => 'getSubscriptionId',
         'locale' => 'getLocale',
         'invoiceCreation' => 'getInvoiceCreation',
-        'merchantSubscriptionInfo' => 'getMerchantSubscriptionInfo'
+        'merchantSubscriptionInfo' => 'getMerchantSubscriptionInfo',
+        'subscription' => 'getSubscription'
     ];
 
     /**
@@ -458,6 +464,7 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         $this->setIfExists('locale', $data ?? [], null);
         $this->setIfExists('invoiceCreation', $data ?? [], null);
         $this->setIfExists('merchantSubscriptionInfo', $data ?? [], null);
+        $this->setIfExists('subscription', $data ?? [], null);
 
          $this->setPath("/ams/api/v1/payments/pay"); 
     }
@@ -1316,6 +1323,30 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
     public function setMerchantSubscriptionInfo($merchantSubscriptionInfo)
     {
         $this->container['merchantSubscriptionInfo'] = $merchantSubscriptionInfo;
+
+        return $this;
+    }
+
+    /**
+     * Gets subscription
+     *
+     * @return \model\InlinePaySubscription|null
+     */
+    public function getSubscription()
+    {
+        return $this->container['subscription'];
+    }
+
+    /**
+     * Sets subscription
+     *
+     * @param \model\InlinePaySubscription|null $subscription subscription
+     *
+     * @return self
+     */
+    public function setSubscription($subscription)
+    {
+        $this->container['subscription'] = $subscription;
 
         return $this;
     }
