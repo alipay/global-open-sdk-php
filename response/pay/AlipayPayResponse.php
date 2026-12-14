@@ -77,7 +77,9 @@ class AlipayPayResponse  implements ModelInterface, ArrayAccess, \JsonSerializab
         'invoiceId' => 'string',
         'status' => 'string',
         'currentPeriodStart' => 'string',
-        'currentPeriodEnd' => 'string'
+        'currentPeriodEnd' => 'string',
+        'subscription' => '\Model\InlineCreatedSubscription',
+        'paymentStatus' => 'string'
     ];
 
     /**
@@ -119,7 +121,9 @@ class AlipayPayResponse  implements ModelInterface, ArrayAccess, \JsonSerializab
         'invoiceId' => null,
         'status' => null,
         'currentPeriodStart' => null,
-        'currentPeriodEnd' => null
+        'currentPeriodEnd' => null,
+        'subscription' => null,
+        'paymentStatus' => null
     ];
 
     /**
@@ -159,7 +163,9 @@ class AlipayPayResponse  implements ModelInterface, ArrayAccess, \JsonSerializab
         'invoiceId' => false,
         'status' => false,
         'currentPeriodStart' => false,
-        'currentPeriodEnd' => false
+        'currentPeriodEnd' => false,
+        'subscription' => false,
+        'paymentStatus' => false
     ];
 
     /**
@@ -279,7 +285,9 @@ class AlipayPayResponse  implements ModelInterface, ArrayAccess, \JsonSerializab
         'invoiceId' => 'invoiceId',
         'status' => 'status',
         'currentPeriodStart' => 'currentPeriodStart',
-        'currentPeriodEnd' => 'currentPeriodEnd'
+        'currentPeriodEnd' => 'currentPeriodEnd',
+        'subscription' => 'subscription',
+        'paymentStatus' => 'paymentStatus'
     ];
 
     /**
@@ -319,7 +327,9 @@ class AlipayPayResponse  implements ModelInterface, ArrayAccess, \JsonSerializab
         'invoiceId' => 'setInvoiceId',
         'status' => 'setStatus',
         'currentPeriodStart' => 'setCurrentPeriodStart',
-        'currentPeriodEnd' => 'setCurrentPeriodEnd'
+        'currentPeriodEnd' => 'setCurrentPeriodEnd',
+        'subscription' => 'setSubscription',
+        'paymentStatus' => 'setPaymentStatus'
     ];
 
     /**
@@ -359,7 +369,9 @@ class AlipayPayResponse  implements ModelInterface, ArrayAccess, \JsonSerializab
         'invoiceId' => 'getInvoiceId',
         'status' => 'getStatus',
         'currentPeriodStart' => 'getCurrentPeriodStart',
-        'currentPeriodEnd' => 'getCurrentPeriodEnd'
+        'currentPeriodEnd' => 'getCurrentPeriodEnd',
+        'subscription' => 'getSubscription',
+        'paymentStatus' => 'getPaymentStatus'
     ];
 
     /**
@@ -451,6 +463,8 @@ class AlipayPayResponse  implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('currentPeriodStart', $data ?? [], null);
         $this->setIfExists('currentPeriodEnd', $data ?? [], null);
+        $this->setIfExists('subscription', $data ?? [], null);
+        $this->setIfExists('paymentStatus', $data ?? [], null);
 
             }
 
@@ -1263,6 +1277,54 @@ class AlipayPayResponse  implements ModelInterface, ArrayAccess, \JsonSerializab
     public function setCurrentPeriodEnd($currentPeriodEnd)
     {
         $this->container['currentPeriodEnd'] = $currentPeriodEnd;
+
+        return $this;
+    }
+
+    /**
+     * Gets subscription
+     *
+     * @return \model\InlineCreatedSubscription|null
+     */
+    public function getSubscription()
+    {
+        return $this->container['subscription'];
+    }
+
+    /**
+     * Sets subscription
+     *
+     * @param \model\InlineCreatedSubscription|null $subscription subscription
+     *
+     * @return self
+     */
+    public function setSubscription($subscription)
+    {
+        $this->container['subscription'] = $subscription;
+
+        return $this;
+    }
+
+    /**
+     * Gets paymentStatus
+     *
+     * @return string|null
+     */
+    public function getPaymentStatus()
+    {
+        return $this->container['paymentStatus'];
+    }
+
+    /**
+     * Sets paymentStatus
+     *
+     * @param string|null $paymentStatus Payment status for this payment attempt, distinct from the subscription creation status. Preserve unknown values.
+     *
+     * @return self
+     */
+    public function setPaymentStatus($paymentStatus)
+    {
+        $this->container['paymentStatus'] = $paymentStatus;
 
         return $this;
     }
