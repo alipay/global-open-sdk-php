@@ -94,7 +94,7 @@ class InlinePaySubscription  implements ModelInterface, ArrayAccess, \JsonSerial
     protected static $openAPINullables = [
         'customerId' => true,
         'customerEmail' => true,
-        'priceItems' => true,
+        'priceItems' => false,
         'trialSettings' => false,
         'paymentBehavior' => true,
         'collectionMethod' => true,
@@ -457,16 +457,6 @@ class InlinePaySubscription  implements ModelInterface, ArrayAccess, \JsonSerial
      */
     public function setPriceItems($priceItems)
     {
-        if (is_null($priceItems)) {
-            array_push($this->openAPINullablesSetToNull, 'priceItems');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('priceItems', $nullablesSetToNull);
-            if ($index !== false) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
         $this->container['priceItems'] = $priceItems;
 
         return $this;
