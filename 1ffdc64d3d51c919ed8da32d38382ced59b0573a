@@ -1,0 +1,20 @@
+client/ApiKeyAlipayClient.php
+  h_1d8ed0d44d1cfd 45
+client/BaseAlipayClient.php
+  h_1d8ed0d44d1cfd 81,144
+client/PayDeclarationSerializer.php
+  h_1d8ed0d44d1cfd 1-22
+model/Order.php
+  h_1d8ed0d44d1cfd 124,817-826
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1ffdc64d3d51c919ed8da32d38382ced59b0573a",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
