@@ -82,7 +82,8 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
         'request3DS' => 'string',
         'scaExemptionIndicator' => 'string',
         'enableAuthenticationUpgrade' => 'string',
-        'mpiData' => '\Model\MpiData'
+        'mpiData' => '\Model\MpiData',
+        'cardBin' => 'string'
     ];
 
     /**
@@ -129,7 +130,8 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
         'request3DS' => null,
         'scaExemptionIndicator' => null,
         'enableAuthenticationUpgrade' => null,
-        'mpiData' => null
+        'mpiData' => null,
+        'cardBin' => null
     ];
 
     /**
@@ -174,7 +176,8 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
         'request3DS' => false,
         'scaExemptionIndicator' => false,
         'enableAuthenticationUpgrade' => false,
-        'mpiData' => false
+        'mpiData' => false,
+        'cardBin' => false
     ];
 
     /**
@@ -299,7 +302,8 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
         'request3DS' => 'request3DS',
         'scaExemptionIndicator' => 'scaExemptionIndicator',
         'enableAuthenticationUpgrade' => 'enableAuthenticationUpgrade',
-        'mpiData' => 'mpiData'
+        'mpiData' => 'mpiData',
+        'cardBin' => 'cardBin'
     ];
 
     /**
@@ -344,7 +348,8 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
         'request3DS' => 'setRequest3DS',
         'scaExemptionIndicator' => 'setScaExemptionIndicator',
         'enableAuthenticationUpgrade' => 'setEnableAuthenticationUpgrade',
-        'mpiData' => 'setMpiData'
+        'mpiData' => 'setMpiData',
+        'cardBin' => 'setCardBin'
     ];
 
     /**
@@ -389,7 +394,8 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
         'request3DS' => 'getRequest3DS',
         'scaExemptionIndicator' => 'getScaExemptionIndicator',
         'enableAuthenticationUpgrade' => 'getEnableAuthenticationUpgrade',
-        'mpiData' => 'getMpiData'
+        'mpiData' => 'getMpiData',
+        'cardBin' => 'getCardBin'
     ];
 
     /**
@@ -506,6 +512,7 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('scaExemptionIndicator', $data ?? [], null);
         $this->setIfExists('enableAuthenticationUpgrade', $data ?? [], null);
         $this->setIfExists('mpiData', $data ?? [], null);
+        $this->setIfExists('cardBin', $data ?? [], null);
 
             }
 
@@ -536,14 +543,6 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     {
         $invalidProperties = [];
 
-        $allowedValues = $this->getFundingAllowableValues();
-        if (!is_null($this->container['funding']) && !in_array($this->container['funding'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'funding', must be one of '%s'",
-                $this->container['funding'],
-                implode("', '", $allowedValues)
-            );
-        }
 
         return $invalidProperties;
     }
@@ -765,7 +764,7 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets expiryYear
      *
-     * @param string|null $expiryYear The year the card expires. Pass in the last two digits of the year number. For example, if the expiration year is 2025, the value of this parameter is 25.   More information:  Maximum length: 2 characters
+     * @param string|null $expiryYear Last two digits of the card expiry year as a string. Returned for successful CARD vaulting results.
      *
      * @return self
      */
@@ -789,7 +788,7 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets expiryMonth
      *
-     * @param string|null $expiryMonth The month the card expires. Pass in two digits representing the month. For example, if the expiration month is February, the value of this parameter is 02.   More information:  Maximum length: 2 characters
+     * @param string|null $expiryMonth Card expiry month as a two-digit string. Returned for successful CARD vaulting results.
      *
      * @return self
      */
@@ -933,7 +932,7 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets fingerprint
      *
-     * @param string|null $fingerprint System-generated card identifier for deduplication. In AMS vaulting, it is a stable 64-character lowercase hexadecimal string, independent of cardToken. Returned when result.resultStatus is S and card information is available; inquireVaulting also requires vaultingStatus SUCCESS. Otherwise omitted, never null. Do not include in merchant requests.
+     * @param string|null $fingerprint Stable fingerprint for the same card and merchant: 64 lowercase hexadecimal characters. Returned on successful CARD vaulting when card details are available; otherwise omitted, never null.
      *
      * @return self
      */
@@ -981,22 +980,12 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets funding
      *
-     * @param string|null $funding The funding type of the card.  Valid values are:  CREDIT: indicates a credit card. DEBIT: indicates a debit card. PREPAID: indicates a prepaid card. CHARGE: indicates a charge card. DEFERRED_DEBIT: indicates a deferred debit card.  This parameter is returned when the value of paymentMethodType is CARD and the information is available from the channel.
+     * @param string|null $funding Card funding type: CREDIT, DEBIT, PREPAID, CHARGE, or DEFERRED_DEBIT. Unknown channel funding returns null. Consumers must tolerate null and future values.
      *
      * @return self
      */
     public function setFunding($funding)
     {
-        $allowedValues = $this->getFundingAllowableValues();
-        if (!in_array($funding, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'funding', must be one of '%s'",
-                    $funding,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
         $this->container['funding'] = $funding;
 
         return $this;
@@ -1087,7 +1076,7 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets issuerName
      *
-     * @param string|null $issuerName The issuer name of the card.  This parameter is returned when the value of paymentMethodType is CARD and the information is available from the channel.
+     * @param string|null $issuerName Card issuer name, up to 128 characters. Returned for successful CARD vaulting results.
      *
      * @return self
      */
@@ -1111,7 +1100,7 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets issuingCountry
      *
-     * @param string|null $issuingCountry The issuing country of the card. The value of this parameter is a 2-letter country code that follows ISO 3166 Country Codes standard.  This parameter is returned when the value of paymentMethodType is CARD and the information is available from the channel.
+     * @param string|null $issuingCountry Two-letter issuing country code. Returned for successful CARD vaulting results.
      *
      * @return self
      */
@@ -1135,7 +1124,7 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets lastFour
      *
-     * @param string|null $lastFour lastFour
+     * @param string|null $lastFour Last four digits of the card number. Returned for successful CARD vaulting results.
      *
      * @return self
      */
@@ -1159,7 +1148,7 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets cardholderName
      *
-     * @param \model\UserName|null $cardholderName cardholderName
+     * @param \model\UserName|null $cardholderName Cardholder name. First and last names can be null when only a full name is provided.
      *
      * @return self
      */
@@ -1454,6 +1443,30 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     public function setMpiData($mpiData)
     {
         $this->container['mpiData'] = $mpiData;
+
+        return $this;
+    }
+
+    /**
+     * Gets cardBin
+     *
+     * @return string|null
+     */
+    public function getCardBin()
+    {
+        return $this->container['cardBin'];
+    }
+
+    /**
+     * Sets cardBin
+     *
+     * @param string|null $cardBin Card BIN: the first six or eight digits. Returned for successful CARD vaulting results.
+     *
+     * @return self
+     */
+    public function setCardBin($cardBin)
+    {
+        $this->container['cardBin'] = $cardBin;
 
         return $this;
     }

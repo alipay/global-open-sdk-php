@@ -31,6 +31,7 @@ class TransactionStatusType
     public const PROCESSING = 'PROCESSING';
     public const CANCELLED = 'CANCELLED';
     public const PENDING = 'PENDING';
+    public const AUTHED_EXPIRED = 'AUTHED_EXPIRED';
 
     public $value;
 
@@ -58,6 +59,10 @@ class TransactionStatusType
     public static function PENDING(): self
     {
         return new self(self::PENDING);
+    }
+    public static function AUTHED_EXPIRED(): self
+    {
+        return new self(self::AUTHED_EXPIRED);
     }
 
     public function getValue(): string

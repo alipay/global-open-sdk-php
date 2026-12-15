@@ -509,7 +509,7 @@ class PaymentResultInfo  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets fingerprint
      *
-     * @param string|null $fingerprint Uniquely identifies a card number and can be used to determine whether different customers are using the same card number. Maximum length: 256 characters.
+     * @param string|null $fingerprint Stable card fingerprint: 64 lowercase hexadecimal characters for the same card and merchant. Returned on success when card details are available; otherwise omitted, never null.
      *
      * @return self
      */
@@ -533,7 +533,7 @@ class PaymentResultInfo  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets issuerName
      *
-     * @param string|null $issuerName The name of the card issuer bank
+     * @param string|null $issuerName Card issuer name. Returned for successful card payments; other states do not guarantee this field.
      *
      * @return self
      */
@@ -677,7 +677,7 @@ class PaymentResultInfo  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets cardBrand
      *
-     * @param string|null $cardBrand The card brand, which can be used to display to the user
+     * @param string|null $cardBrand Card brand. Returned for successful card payments; other states do not guarantee this field.
      *
      * @return self
      */
@@ -725,7 +725,7 @@ class PaymentResultInfo  implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets issuingCountry
      *
-     * @param string|null $issuingCountry The issuing country of the card
+     * @param string|null $issuingCountry Two-letter issuing country code. Returned for successful card payments; other states do not guarantee this field.
      *
      * @return self
      */
