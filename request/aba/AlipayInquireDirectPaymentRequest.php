@@ -47,7 +47,8 @@ class AlipayInquireDirectPaymentRequest   extends AlipayRequest  implements Mode
       */
     protected static $openAPITypes = [
         'paymentId' => 'string',
-        'paymentRequestId' => 'string'
+        'paymentRequestId' => 'string',
+        'merchantAccountId' => 'string'
     ];
 
     /**
@@ -59,7 +60,8 @@ class AlipayInquireDirectPaymentRequest   extends AlipayRequest  implements Mode
       */
     protected static $openAPIFormats = [
         'paymentId' => null,
-        'paymentRequestId' => null
+        'paymentRequestId' => null,
+        'merchantAccountId' => null
     ];
 
     /**
@@ -69,7 +71,8 @@ class AlipayInquireDirectPaymentRequest   extends AlipayRequest  implements Mode
       */
     protected static $openAPINullables = [
         'paymentId' => false,
-        'paymentRequestId' => false
+        'paymentRequestId' => false,
+        'merchantAccountId' => false
     ];
 
     /**
@@ -159,7 +162,8 @@ class AlipayInquireDirectPaymentRequest   extends AlipayRequest  implements Mode
      */
     protected static $attributeMap = [
         'paymentId' => 'paymentId',
-        'paymentRequestId' => 'paymentRequestId'
+        'paymentRequestId' => 'paymentRequestId',
+        'merchantAccountId' => 'merchantAccountId'
     ];
 
     /**
@@ -169,7 +173,8 @@ class AlipayInquireDirectPaymentRequest   extends AlipayRequest  implements Mode
      */
     protected static $setters = [
         'paymentId' => 'setPaymentId',
-        'paymentRequestId' => 'setPaymentRequestId'
+        'paymentRequestId' => 'setPaymentRequestId',
+        'merchantAccountId' => 'setMerchantAccountId'
     ];
 
     /**
@@ -179,7 +184,8 @@ class AlipayInquireDirectPaymentRequest   extends AlipayRequest  implements Mode
      */
     protected static $getters = [
         'paymentId' => 'getPaymentId',
-        'paymentRequestId' => 'getPaymentRequestId'
+        'paymentRequestId' => 'getPaymentRequestId',
+        'merchantAccountId' => 'getMerchantAccountId'
     ];
 
     /**
@@ -241,6 +247,7 @@ class AlipayInquireDirectPaymentRequest   extends AlipayRequest  implements Mode
     {
         $this->setIfExists('paymentId', $data ?? [], null);
         $this->setIfExists('paymentRequestId', $data ?? [], null);
+        $this->setIfExists('merchantAccountId', $data ?? [], null);
 
          $this->setPath("/ams/api/v1/aba/funds/inquireDirectPayment"); 
     }
@@ -337,6 +344,30 @@ class AlipayInquireDirectPaymentRequest   extends AlipayRequest  implements Mode
     public function setPaymentRequestId($paymentRequestId)
     {
         $this->container['paymentRequestId'] = $paymentRequestId;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchantAccountId
+     *
+     * @return string|null
+     */
+    public function getMerchantAccountId()
+    {
+        return $this->container['merchantAccountId'];
+    }
+
+    /**
+     * Sets merchantAccountId
+     *
+     * @param string|null $merchantAccountId The unique ID to identify a merchant account.  Note: Specify this parameter when you use a single client ID across multiple locations.  More information:  Maximum length: 32 characters
+     *
+     * @return self
+     */
+    public function setMerchantAccountId($merchantAccountId)
+    {
+        $this->container['merchantAccountId'] = $merchantAccountId;
 
         return $this;
     }

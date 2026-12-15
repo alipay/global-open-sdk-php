@@ -47,7 +47,8 @@ class AlipayInquireDirectRefundRequest   extends AlipayRequest  implements Model
       */
     protected static $openAPITypes = [
         'refundId' => 'string',
-        'refundRequestId' => 'string'
+        'refundRequestId' => 'string',
+        'merchantAccountId' => 'string'
     ];
 
     /**
@@ -59,7 +60,8 @@ class AlipayInquireDirectRefundRequest   extends AlipayRequest  implements Model
       */
     protected static $openAPIFormats = [
         'refundId' => null,
-        'refundRequestId' => null
+        'refundRequestId' => null,
+        'merchantAccountId' => null
     ];
 
     /**
@@ -69,7 +71,8 @@ class AlipayInquireDirectRefundRequest   extends AlipayRequest  implements Model
       */
     protected static $openAPINullables = [
         'refundId' => false,
-        'refundRequestId' => false
+        'refundRequestId' => false,
+        'merchantAccountId' => false
     ];
 
     /**
@@ -159,7 +162,8 @@ class AlipayInquireDirectRefundRequest   extends AlipayRequest  implements Model
      */
     protected static $attributeMap = [
         'refundId' => 'refundId',
-        'refundRequestId' => 'refundRequestId'
+        'refundRequestId' => 'refundRequestId',
+        'merchantAccountId' => 'merchantAccountId'
     ];
 
     /**
@@ -169,7 +173,8 @@ class AlipayInquireDirectRefundRequest   extends AlipayRequest  implements Model
      */
     protected static $setters = [
         'refundId' => 'setRefundId',
-        'refundRequestId' => 'setRefundRequestId'
+        'refundRequestId' => 'setRefundRequestId',
+        'merchantAccountId' => 'setMerchantAccountId'
     ];
 
     /**
@@ -179,7 +184,8 @@ class AlipayInquireDirectRefundRequest   extends AlipayRequest  implements Model
      */
     protected static $getters = [
         'refundId' => 'getRefundId',
-        'refundRequestId' => 'getRefundRequestId'
+        'refundRequestId' => 'getRefundRequestId',
+        'merchantAccountId' => 'getMerchantAccountId'
     ];
 
     /**
@@ -241,6 +247,7 @@ class AlipayInquireDirectRefundRequest   extends AlipayRequest  implements Model
     {
         $this->setIfExists('refundId', $data ?? [], null);
         $this->setIfExists('refundRequestId', $data ?? [], null);
+        $this->setIfExists('merchantAccountId', $data ?? [], null);
 
          $this->setPath("/ams/api/v1/aba/funds/inquireDirectRefund"); 
     }
@@ -337,6 +344,30 @@ class AlipayInquireDirectRefundRequest   extends AlipayRequest  implements Model
     public function setRefundRequestId($refundRequestId)
     {
         $this->container['refundRequestId'] = $refundRequestId;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchantAccountId
+     *
+     * @return string|null
+     */
+    public function getMerchantAccountId()
+    {
+        return $this->container['merchantAccountId'];
+    }
+
+    /**
+     * Sets merchantAccountId
+     *
+     * @param string|null $merchantAccountId The unique ID to identify a merchant account.  Note: Specify this parameter when you use a single client ID across multiple locations.  More information:  Maximum length: 32 characters
+     *
+     * @return self
+     */
+    public function setMerchantAccountId($merchantAccountId)
+    {
+        $this->container['merchantAccountId'] = $merchantAccountId;
 
         return $this;
     }

@@ -52,7 +52,8 @@ class AlipayVaultingSessionRequest   extends AlipayRequest  implements ModelInte
         'redirectUrl' => 'string',
         'merchantRegion' => 'string',
         'is3DSAuthentication' => 'bool',
-        'paymentMethodMetaData' => 'array<string,mixed>'
+        'paymentMethodMetaData' => 'array<string,mixed>',
+        'productScene' => 'string'
     ];
 
     /**
@@ -69,7 +70,8 @@ class AlipayVaultingSessionRequest   extends AlipayRequest  implements ModelInte
         'redirectUrl' => null,
         'merchantRegion' => null,
         'is3DSAuthentication' => null,
-        'paymentMethodMetaData' => null
+        'paymentMethodMetaData' => null,
+        'productScene' => null
     ];
 
     /**
@@ -84,7 +86,8 @@ class AlipayVaultingSessionRequest   extends AlipayRequest  implements ModelInte
         'redirectUrl' => false,
         'merchantRegion' => false,
         'is3DSAuthentication' => false,
-        'paymentMethodMetaData' => false
+        'paymentMethodMetaData' => false,
+        'productScene' => false
     ];
 
     /**
@@ -179,7 +182,8 @@ class AlipayVaultingSessionRequest   extends AlipayRequest  implements ModelInte
         'redirectUrl' => 'redirectUrl',
         'merchantRegion' => 'merchantRegion',
         'is3DSAuthentication' => 'is3DSAuthentication',
-        'paymentMethodMetaData' => 'paymentMethodMetaData'
+        'paymentMethodMetaData' => 'paymentMethodMetaData',
+        'productScene' => 'productScene'
     ];
 
     /**
@@ -194,7 +198,8 @@ class AlipayVaultingSessionRequest   extends AlipayRequest  implements ModelInte
         'redirectUrl' => 'setRedirectUrl',
         'merchantRegion' => 'setMerchantRegion',
         'is3DSAuthentication' => 'setIs3DSAuthentication',
-        'paymentMethodMetaData' => 'setPaymentMethodMetaData'
+        'paymentMethodMetaData' => 'setPaymentMethodMetaData',
+        'productScene' => 'setProductScene'
     ];
 
     /**
@@ -209,7 +214,8 @@ class AlipayVaultingSessionRequest   extends AlipayRequest  implements ModelInte
         'redirectUrl' => 'getRedirectUrl',
         'merchantRegion' => 'getMerchantRegion',
         'is3DSAuthentication' => 'getIs3DSAuthentication',
-        'paymentMethodMetaData' => 'getPaymentMethodMetaData'
+        'paymentMethodMetaData' => 'getPaymentMethodMetaData',
+        'productScene' => 'getProductScene'
     ];
 
     /**
@@ -276,6 +282,7 @@ class AlipayVaultingSessionRequest   extends AlipayRequest  implements ModelInte
         $this->setIfExists('merchantRegion', $data ?? [], null);
         $this->setIfExists('is3DSAuthentication', $data ?? [], null);
         $this->setIfExists('paymentMethodMetaData', $data ?? [], null);
+        $this->setIfExists('productScene', $data ?? [], null);
 
          $this->setPath("/ams/api/v1/vaults/createVaultingSession"); 
     }
@@ -495,6 +502,30 @@ class AlipayVaultingSessionRequest   extends AlipayRequest  implements ModelInte
     public function setPaymentMethodMetaData($paymentMethodMetaData)
     {
         $this->container['paymentMethodMetaData'] = $paymentMethodMetaData;
+
+        return $this;
+    }
+
+    /**
+     * Gets productScene
+     *
+     * @return string|null
+     */
+    public function getProductScene()
+    {
+        return $this->container['productScene'];
+    }
+
+    /**
+     * Sets productScene
+     *
+     * @param string|null $productScene Vaulting scene: CHECKOUT_VAULT returns normalUrl; ELEMENT_VAULT returns vaultingSessionData for the client SDK. The SDK does not supply a default.
+     *
+     * @return self
+     */
+    public function setProductScene($productScene)
+    {
+        $this->container['productScene'] = $productScene;
 
         return $this;
     }

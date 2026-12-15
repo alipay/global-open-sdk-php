@@ -296,6 +296,7 @@ class {{classname}} {{#lambdas.phpParent}}{{classname}} 1 {{/lambdas.phpParent}}
             $invalidProperties[] = "'{{name}}' can't be null";
         }
         {{/required}}
+        {{^vendorExtensions.x-sdk-open-enum}}
         {{#isEnum}}
         {{^isContainer}}
         {{^oneOf}}
@@ -311,6 +312,7 @@ class {{classname}} {{#lambdas.phpParent}}{{classname}} 1 {{/lambdas.phpParent}}
 
         {{/isContainer}}
         {{/isEnum}}
+        {{/vendorExtensions.x-sdk-open-enum}}
         {{/vars}}
         return $invalidProperties;
     }
@@ -366,6 +368,7 @@ class {{classname}} {{#lambdas.phpParent}}{{classname}} 1 {{/lambdas.phpParent}}
         }
         {{/isNullable}}
         {{^oneOf}}
+        {{^vendorExtensions.x-sdk-open-enum}}
         {{#isEnum}}
         $allowedValues = $this->{{getter}}AllowableValues();
         {{^isContainer}}
@@ -390,6 +393,7 @@ class {{classname}} {{#lambdas.phpParent}}{{classname}} 1 {{/lambdas.phpParent}}
         }
         {{/isContainer}}
         {{/isEnum}}
+        {{/vendorExtensions.x-sdk-open-enum}}
         {{/oneOf}}
         $this->container['{{name}}'] = ${{name}};
 
