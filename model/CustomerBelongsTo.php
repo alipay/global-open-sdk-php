@@ -56,6 +56,8 @@ class CustomerBelongsTo
     public const EASYPAISA = 'EASYPAISA';
     public const DIRECTDEBIT_YAPILY = 'DIRECTDEBIT_YAPILY';
     public const ANTOM_BIZ_ACCOUNT = 'ANTOM_BIZ_ACCOUNT';
+    public const WECHATPAY = 'WECHATPAY';
+    public const WECHATPAY_HK = 'WECHATPAY_HK';
 
     public $value;
 
@@ -183,6 +185,14 @@ class CustomerBelongsTo
     public static function ANTOM_BIZ_ACCOUNT(): self
     {
         return new self(self::ANTOM_BIZ_ACCOUNT);
+    }
+    public static function WECHATPAY(): self
+    {
+        return new self(self::WECHATPAY);
+    }
+    public static function WECHATPAY_HK(): self
+    {
+        return new self(self::WECHATPAY_HK);
     }
 
     public function getValue(): string
