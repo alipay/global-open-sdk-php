@@ -1,6 +1,6 @@
 # Antom SDK for PHP
 
-Latest release: **1.7.7**
+Latest release: **1.7.8**
 
 ## Installation
 
