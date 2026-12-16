@@ -1,0 +1,21 @@
+README.md
+  s_39eb002e3e2e62::t_edf58f9a9c75cd 3
+client/SdkVersion.php
+  s_39eb002e3e2e62::t_93a266a87d5c00 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "9bf8bea0b4c7011e93255097c2bac2b46c241931",
+  "prompts": {},
+  "sessions": {
+    "s_39eb002e3e2e62": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27c8b-a300-7c81-9f74-e25f805dd69d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
