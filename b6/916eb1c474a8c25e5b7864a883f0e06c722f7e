@@ -1,0 +1,16 @@
+model/Buyer.php
+  h_1d8ed0d44d1cfd 64-65,91-92,116-117,221-222,246-247,271-272,348,807-830
+model/CardPaymentMethodDetail.php
+  h_1d8ed0d44d1cfd 934,1150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "b6916eb1c474a8c25e5b7864a883f0e06c722f7e",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
