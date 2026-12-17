@@ -61,7 +61,8 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dateOfLastPaidPurchase' => 'string',
         'dateOfFirstPaidPurchase' => 'string',
         'taxIds' => '\Model\BuyerTaxId[]',
-        'businessAddress' => '\Model\Address'
+        'businessAddress' => '\Model\Address',
+        'billingCustomerId' => 'string'
     ];
 
     /**
@@ -87,7 +88,8 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dateOfLastPaidPurchase' => null,
         'dateOfFirstPaidPurchase' => null,
         'taxIds' => null,
-        'businessAddress' => null
+        'businessAddress' => null,
+        'billingCustomerId' => null
     ];
 
     /**
@@ -111,7 +113,8 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dateOfLastPaidPurchase' => false,
         'dateOfFirstPaidPurchase' => false,
         'taxIds' => false,
-        'businessAddress' => false
+        'businessAddress' => false,
+        'billingCustomerId' => false
     ];
 
     /**
@@ -215,7 +218,8 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dateOfLastPaidPurchase' => 'dateOfLastPaidPurchase',
         'dateOfFirstPaidPurchase' => 'dateOfFirstPaidPurchase',
         'taxIds' => 'taxIds',
-        'businessAddress' => 'businessAddress'
+        'businessAddress' => 'businessAddress',
+        'billingCustomerId' => 'billingCustomerId'
     ];
 
     /**
@@ -239,7 +243,8 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dateOfLastPaidPurchase' => 'setDateOfLastPaidPurchase',
         'dateOfFirstPaidPurchase' => 'setDateOfFirstPaidPurchase',
         'taxIds' => 'setTaxIds',
-        'businessAddress' => 'setBusinessAddress'
+        'businessAddress' => 'setBusinessAddress',
+        'billingCustomerId' => 'setBillingCustomerId'
     ];
 
     /**
@@ -263,7 +268,8 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
         'dateOfLastPaidPurchase' => 'getDateOfLastPaidPurchase',
         'dateOfFirstPaidPurchase' => 'getDateOfFirstPaidPurchase',
         'taxIds' => 'getTaxIds',
-        'businessAddress' => 'getBusinessAddress'
+        'businessAddress' => 'getBusinessAddress',
+        'billingCustomerId' => 'getBillingCustomerId'
     ];
 
     /**
@@ -339,6 +345,7 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('dateOfFirstPaidPurchase', $data ?? [], null);
         $this->setIfExists('taxIds', $data ?? [], null);
         $this->setIfExists('businessAddress', $data ?? [], null);
+        $this->setIfExists('billingCustomerId', $data ?? [], null);
 
             }
 
@@ -794,6 +801,30 @@ class Buyer  implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setBusinessAddress($businessAddress)
     {
         $this->container['businessAddress'] = $businessAddress;
+
+        return $this;
+    }
+
+    /**
+     * Gets billingCustomerId
+     *
+     * @return string|null
+     */
+    public function getBillingCustomerId()
+    {
+        return $this->container['billingCustomerId'];
+    }
+
+    /**
+     * Sets billingCustomerId
+     *
+     * @param string|null $billingCustomerId Billing customer ID for pay and createPaymentSession. Omit this field in APIs that do not document support.
+     *
+     * @return self
+     */
+    public function setBillingCustomerId($billingCustomerId)
+    {
+        $this->container['billingCustomerId'] = $billingCustomerId;
 
         return $this;
     }
