@@ -1,0 +1,22 @@
+model/TaxTransaction.php
+  h_1d8ed0d44d1cfd 520,544
+request/billing/AlipayTaxCreateTransactionRequest.php
+  h_1d8ed0d44d1cfd 1-545
+request/billing/AlipayTaxReverseTransactionRequest.php
+  h_1d8ed0d44d1cfd 1-576
+response/billing/AlipayTaxCreateTransactionResponse.php
+  h_1d8ed0d44d1cfd 1-503
+response/billing/AlipayTaxReverseTransactionResponse.php
+  h_1d8ed0d44d1cfd 1-596
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c42506bb3ba75ff209dcc9703ded3bcb58d78c34",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
