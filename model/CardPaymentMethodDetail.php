@@ -543,7 +543,6 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     {
         $invalidProperties = [];
 
-
         return $invalidProperties;
     }
 
@@ -932,7 +931,7 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets fingerprint
      *
-     * @param string|null $fingerprint Stable fingerprint for the same card and merchant: 64 lowercase hexadecimal characters. Returned on successful CARD vaulting when card details are available; otherwise omitted, never null.
+     * @param string|null $fingerprint Stable card fingerprint: 64 lowercase hexadecimal characters. Returned on successful CARD vaulting when card details are available; otherwise omitted, never null.
      *
      * @return self
      */
@@ -1148,7 +1147,7 @@ class CardPaymentMethodDetail  implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets cardholderName
      *
-     * @param \model\UserName|null $cardholderName Cardholder name. First and last names can be null when only a full name is provided.
+     * @param \model\UserName|null $cardholderName cardholderName
      *
      * @return self
      */
