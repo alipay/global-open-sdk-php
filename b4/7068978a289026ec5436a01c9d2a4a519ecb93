@@ -1,0 +1,14 @@
+model/InlinePaySubscription.php
+  h_1d8ed0d44d1cfd 97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b47068978a289026ec5436a01c9d2a4a519ecb93",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
