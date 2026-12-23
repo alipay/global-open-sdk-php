@@ -4,7 +4,7 @@ namespace Client;
 
 final class SdkVersion
 {
-    public const VERSION = '1.7.9';
+    public const VERSION = '1.7.10';
 
     public static function userAgent()
     {
