@@ -79,7 +79,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'locale' => 'string',
         'invoiceCreation' => '\Model\PayInvoiceCreation',
         'merchantSubscriptionInfo' => '\Model\MerchantSubscriptionInfo',
-        'subscription' => '\Model\InlinePaySubscription'
+        'subscription' => '\Model\InlinePaySubscription',
+        'enableInstallmentCollection' => 'bool'
     ];
 
     /**
@@ -123,7 +124,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'locale' => null,
         'invoiceCreation' => null,
         'merchantSubscriptionInfo' => null,
-        'subscription' => null
+        'subscription' => null,
+        'enableInstallmentCollection' => null
     ];
 
     /**
@@ -165,7 +167,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'locale' => false,
         'invoiceCreation' => false,
         'merchantSubscriptionInfo' => false,
-        'subscription' => false
+        'subscription' => false,
+        'enableInstallmentCollection' => false
     ];
 
     /**
@@ -287,7 +290,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'locale' => 'locale',
         'invoiceCreation' => 'invoiceCreation',
         'merchantSubscriptionInfo' => 'merchantSubscriptionInfo',
-        'subscription' => 'subscription'
+        'subscription' => 'subscription',
+        'enableInstallmentCollection' => 'enableInstallmentCollection'
     ];
 
     /**
@@ -329,7 +333,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'locale' => 'setLocale',
         'invoiceCreation' => 'setInvoiceCreation',
         'merchantSubscriptionInfo' => 'setMerchantSubscriptionInfo',
-        'subscription' => 'setSubscription'
+        'subscription' => 'setSubscription',
+        'enableInstallmentCollection' => 'setEnableInstallmentCollection'
     ];
 
     /**
@@ -371,7 +376,8 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         'locale' => 'getLocale',
         'invoiceCreation' => 'getInvoiceCreation',
         'merchantSubscriptionInfo' => 'getMerchantSubscriptionInfo',
-        'subscription' => 'getSubscription'
+        'subscription' => 'getSubscription',
+        'enableInstallmentCollection' => 'getEnableInstallmentCollection'
     ];
 
     /**
@@ -465,6 +471,7 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
         $this->setIfExists('invoiceCreation', $data ?? [], null);
         $this->setIfExists('merchantSubscriptionInfo', $data ?? [], null);
         $this->setIfExists('subscription', $data ?? [], null);
+        $this->setIfExists('enableInstallmentCollection', $data ?? [], null);
 
          $this->setPath("/ams/api/v1/payments/pay"); 
     }
@@ -1347,6 +1354,30 @@ class AlipayPayRequest   extends AlipayRequest  implements ModelInterface, Array
     public function setSubscription($subscription)
     {
         $this->container['subscription'] = $subscription;
+
+        return $this;
+    }
+
+    /**
+     * Gets enableInstallmentCollection
+     *
+     * @return bool|null
+     */
+    public function getEnableInstallmentCollection()
+    {
+        return $this->container['enableInstallmentCollection'];
+    }
+
+    /**
+     * Sets enableInstallmentCollection
+     *
+     * @param bool|null $enableInstallmentCollection For CARD payments, set this field to true to have Antom collect installment information on an intermediate page. If creditPayPlan is provided, the buyer cannot change the specified number of installments. If the card does not support installments, the payment fails. Set this field to false or omit it (default) to skip collection.
+     *
+     * @return self
+     */
+    public function setEnableInstallmentCollection($enableInstallmentCollection)
+    {
+        $this->container['enableInstallmentCollection'] = $enableInstallmentCollection;
 
         return $this;
     }
