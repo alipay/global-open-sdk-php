@@ -60,7 +60,7 @@ class AlipayPriceInquireDetailsResponse  implements ModelInterface, ArrayAccess,
         'includedQuantity' => 'int',
         'tiersMode' => 'string',
         'tiers' => '\Model\Tier[]',
-        'metadata' => 'string',
+        'metadata' => 'array<string,mixed>',
         'createdAt' => 'string',
         'deactivatedAt' => 'string',
         'updatedAt' => 'string',
@@ -747,7 +747,7 @@ class AlipayPriceInquireDetailsResponse  implements ModelInterface, ArrayAccess,
     /**
      * Gets metadata
      *
-     * @return string|null
+     * @return array<string,mixed>|null
      */
     public function getMetadata()
     {
@@ -757,7 +757,7 @@ class AlipayPriceInquireDetailsResponse  implements ModelInterface, ArrayAccess,
     /**
      * Sets metadata
      *
-     * @param string|null $metadata Custom key-value metadata. O - May be null in the response when the value is not set The value must be a valid JSON object string. Returned only when result.resultCode is SUCCESS.
+     * @param array<string,mixed>|null $metadata Price metadata as a JSON object. May be null when not set.
      *
      * @return self
      */

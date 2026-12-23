@@ -60,7 +60,7 @@ class AlipayPriceUpdateResponse  implements ModelInterface, ArrayAccess, \JsonSe
         'includedQuantity' => 'int',
         'tiersMode' => 'string',
         'tiers' => '\Model\Tier[]',
-        'metadata' => 'string',
+        'metadata' => 'array<string,mixed>',
         'createdAt' => 'string',
         'deactivatedAt' => 'string',
         'updatedAt' => 'string',
@@ -747,7 +747,7 @@ class AlipayPriceUpdateResponse  implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets metadata
      *
-     * @return string|null
+     * @return array<string,mixed>|null
      */
     public function getMetadata()
     {
@@ -757,7 +757,7 @@ class AlipayPriceUpdateResponse  implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets metadata
      *
-     * @param string|null $metadata Custom metadata encoded as a JSON object string. The returned value reflects the full stored metadata after replacement. PII must not be stored. Returned only when result.resultCode is SUCCESS.
+     * @param array<string,mixed>|null $metadata Price metadata as a JSON object. May be null when not set.
      *
      * @return self
      */

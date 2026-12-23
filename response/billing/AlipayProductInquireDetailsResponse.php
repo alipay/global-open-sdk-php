@@ -58,7 +58,7 @@ class AlipayProductInquireDetailsResponse  implements ModelInterface, ArrayAcces
         'createdAt' => 'string',
         'deactivatedAt' => 'string',
         'updatedAt' => 'string',
-        'prices' => '\Model\ProductDefaultPrice[]',
+        'prices' => '\Model\Price[]',
         'productRequestId' => 'string'
     ];
 
@@ -664,7 +664,7 @@ class AlipayProductInquireDetailsResponse  implements ModelInterface, ArrayAcces
     /**
      * Gets prices
      *
-     * @return \model\ProductDefaultPrice[]|null
+     * @return \model\Price[]|null
      */
     public function getPrices()
     {
@@ -674,7 +674,7 @@ class AlipayProductInquireDetailsResponse  implements ModelInterface, ArrayAcces
     /**
      * Sets prices
      *
-     * @param \model\ProductDefaultPrice[]|null $prices Active default prices only for this product. O - Returned when the product has at least one active default price; absent when no active default prices exist. Only prices where `defaultPrice=true` AND `active=true` are included - non-default prices and deactivated prices are excluded. Callers must use the Price List API (`/ams/api/v1/billing/price/inquireList`) to retrieve non-default or inactive prices. When prices array contains items, each Price object's M fields (priceId, productId, pricingModel, active, createdAt) are mandatory Returned only when result.resultCode is SUCCESS.
+     * @param \model\Price[]|null $prices Active default prices only for this product. O - Returned when the product has at least one active default price; absent when no active default prices exist. Only prices where `defaultPrice=true` AND `active=true` are included - non-default prices and deactivated prices are excluded. Callers must use the Price List API (`/ams/api/v1/billing/price/inquireList`) to retrieve non-default or inactive prices. When prices array contains items, each Price object's M fields (priceId, productId, pricingModel, active, createdAt) are mandatory Returned only when result.resultCode is SUCCESS.
      *
      * @return self
      */
