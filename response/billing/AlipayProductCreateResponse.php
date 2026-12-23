@@ -54,7 +54,7 @@ class AlipayProductCreateResponse  implements ModelInterface, ArrayAccess, \Json
         'description' => 'string',
         'images' => 'string[]',
         'unitLabel' => 'string',
-        'metadata' => 'string',
+        'metadata' => 'array<string,mixed>',
         'active' => 'bool',
         'createdAt' => 'string',
         'deactivatedAt' => 'string',
@@ -561,7 +561,7 @@ class AlipayProductCreateResponse  implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets metadata
      *
-     * @return string|null
+     * @return array<string,mixed>|null
      */
     public function getMetadata()
     {
@@ -571,7 +571,7 @@ class AlipayProductCreateResponse  implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets metadata
      *
-     * @param string|null $metadata Metadata encoded as a JSON object string. Returned only when `result.resultCode` is `SUCCESS` and metadata was set. The SDK must expose the stored string unchanged.
+     * @param array<string,mixed>|null $metadata Product metadata as a JSON object. Returned only when result.resultCode is SUCCESS and metadata was set.
      *
      * @return self
      */

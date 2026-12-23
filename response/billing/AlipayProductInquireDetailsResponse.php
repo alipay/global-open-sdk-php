@@ -53,12 +53,12 @@ class AlipayProductInquireDetailsResponse  implements ModelInterface, ArrayAcces
         'description' => 'string',
         'images' => 'string[]',
         'unitLabel' => 'string',
-        'metadata' => 'string',
+        'metadata' => 'array<string,mixed>',
         'active' => 'bool',
         'createdAt' => 'string',
         'deactivatedAt' => 'string',
         'updatedAt' => 'string',
-        'prices' => '\Model\Price[]',
+        'prices' => '\Model\ProductDefaultPrice[]',
         'productRequestId' => 'string'
     ];
 
@@ -544,7 +544,7 @@ class AlipayProductInquireDetailsResponse  implements ModelInterface, ArrayAcces
     /**
      * Gets metadata
      *
-     * @return string|null
+     * @return array<string,mixed>|null
      */
     public function getMetadata()
     {
@@ -554,7 +554,7 @@ class AlipayProductInquireDetailsResponse  implements ModelInterface, ArrayAcces
     /**
      * Sets metadata
      *
-     * @param string|null $metadata Custom key-value metadata stored as JSON string. O - May be null in the response when the value is not set The value must be a valid JSON object string. Returned only when result.resultCode is SUCCESS.
+     * @param array<string,mixed>|null $metadata Product metadata as a JSON object. Returned only when result.resultCode is SUCCESS and metadata was set.
      *
      * @return self
      */
@@ -664,7 +664,7 @@ class AlipayProductInquireDetailsResponse  implements ModelInterface, ArrayAcces
     /**
      * Gets prices
      *
-     * @return \model\Price[]|null
+     * @return \model\ProductDefaultPrice[]|null
      */
     public function getPrices()
     {
@@ -674,7 +674,7 @@ class AlipayProductInquireDetailsResponse  implements ModelInterface, ArrayAcces
     /**
      * Sets prices
      *
-     * @param \model\Price[]|null $prices Active default prices only for this product. O - Returned when the product has at least one active default price; absent when no active default prices exist. Only prices where `defaultPrice=true` AND `active=true` are included - non-default prices and deactivated prices are excluded. Callers must use the Price List API (`/ams/api/v1/billing/price/inquireList`) to retrieve non-default or inactive prices. When prices array contains items, each Price object's M fields (priceId, productId, pricingModel, active, createdAt) are mandatory Returned only when result.resultCode is SUCCESS.
+     * @param \model\ProductDefaultPrice[]|null $prices Active default prices only for this product. O - Returned when the product has at least one active default price; absent when no active default prices exist. Only prices where `defaultPrice=true` AND `active=true` are included - non-default prices and deactivated prices are excluded. Callers must use the Price List API (`/ams/api/v1/billing/price/inquireList`) to retrieve non-default or inactive prices. When prices array contains items, each Price object's M fields (priceId, productId, pricingModel, active, createdAt) are mandatory Returned only when result.resultCode is SUCCESS.
      *
      * @return self
      */
