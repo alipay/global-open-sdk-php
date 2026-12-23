@@ -53,7 +53,7 @@ class Product  implements ModelInterface, ArrayAccess, \JsonSerializable
         'description' => 'string',
         'images' => 'string[]',
         'unitLabel' => 'string',
-        'metadata' => 'string',
+        'metadata' => 'array<string,mixed>',
         'active' => 'bool',
         'createdAt' => 'string',
         'deactivatedAt' => 'string',
@@ -542,7 +542,7 @@ class Product  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets metadata
      *
-     * @return string|null
+     * @return array<string,mixed>|null
      */
     public function getMetadata()
     {
@@ -552,7 +552,7 @@ class Product  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets metadata
      *
-     * @param string|null $metadata Custom key-value metadata stored as JSON string The value must be a valid JSON object string.
+     * @param array<string,mixed>|null $metadata Product metadata as a JSON object. Returned only when result.resultCode is SUCCESS and metadata was set.
      *
      * @return self
      */

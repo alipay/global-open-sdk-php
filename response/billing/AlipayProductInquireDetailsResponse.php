@@ -53,7 +53,7 @@ class AlipayProductInquireDetailsResponse  implements ModelInterface, ArrayAcces
         'description' => 'string',
         'images' => 'string[]',
         'unitLabel' => 'string',
-        'metadata' => 'string',
+        'metadata' => 'array<string,mixed>',
         'active' => 'bool',
         'createdAt' => 'string',
         'deactivatedAt' => 'string',
@@ -544,7 +544,7 @@ class AlipayProductInquireDetailsResponse  implements ModelInterface, ArrayAcces
     /**
      * Gets metadata
      *
-     * @return string|null
+     * @return array<string,mixed>|null
      */
     public function getMetadata()
     {
@@ -554,7 +554,7 @@ class AlipayProductInquireDetailsResponse  implements ModelInterface, ArrayAcces
     /**
      * Sets metadata
      *
-     * @param string|null $metadata Custom key-value metadata stored as JSON string. O - May be null in the response when the value is not set The value must be a valid JSON object string. Returned only when result.resultCode is SUCCESS.
+     * @param array<string,mixed>|null $metadata Product metadata as a JSON object. Returned only when result.resultCode is SUCCESS and metadata was set.
      *
      * @return self
      */

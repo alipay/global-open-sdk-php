@@ -60,7 +60,7 @@ class Price  implements ModelInterface, ArrayAccess, \JsonSerializable
         'includedQuantity' => 'int',
         'tiersMode' => 'string',
         'tiers' => '\Model\Tier[]',
-        'metadata' => 'string',
+        'metadata' => 'array<string,mixed>',
         'createdAt' => 'string',
         'deactivatedAt' => 'string',
         'updatedAt' => 'string'
@@ -752,7 +752,7 @@ class Price  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets metadata
      *
-     * @return string|null
+     * @return array<string,mixed>|null
      */
     public function getMetadata()
     {
@@ -762,7 +762,7 @@ class Price  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets metadata
      *
-     * @param string|null $metadata Custom key-value metadata stored as JSON string. O - May be null in the response when the value is not set The value must be a valid JSON object string.
+     * @param array<string,mixed>|null $metadata Price metadata as a JSON object. May be null when not set.
      *
      * @return self
      */

@@ -61,7 +61,7 @@ class AlipayPriceCreateResponse  implements ModelInterface, ArrayAccess, \JsonSe
         'includedQuantity' => 'int',
         'tiersMode' => 'string',
         'tiers' => '\Model\Tier[]',
-        'metadata' => 'string',
+        'metadata' => 'array<string,mixed>',
         'createdAt' => 'string',
         'updatedAt' => 'string',
         'defaultPrice' => 'bool'
@@ -771,7 +771,7 @@ class AlipayPriceCreateResponse  implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets metadata
      *
-     * @return string|null
+     * @return array<string,mixed>|null
      */
     public function getMetadata()
     {
@@ -781,7 +781,7 @@ class AlipayPriceCreateResponse  implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets metadata
      *
-     * @param string|null $metadata Metadata encoded as a JSON object string. Returned only when `result.resultCode` is `SUCCESS` and metadata was set. The SDK must expose the stored string unchanged.
+     * @param array<string,mixed>|null $metadata Price metadata as a JSON object. May be null when not set.
      *
      * @return self
      */
