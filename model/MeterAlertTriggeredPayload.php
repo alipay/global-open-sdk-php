@@ -4,13 +4,13 @@ namespace Model;
 
 class MeterAlertTriggeredPayload
 {
-    /** @var string|null Identifier of the customer associated with the alert. */
+    /** @var string|null Identifier of the customer whose usage triggered the alert. */
     public $customerId;
 
-    /** @var string|null Identifier of the meter associated with the alert. */
+    /** @var string|null Identifier of the meter tracking usage. */
     public $meterId;
 
-    /** @var string|null Meter value reported for the trigger event. */
+    /** @var string|null Metered usage reported with the alert. */
     public $value;
 
     /** @return string|null */

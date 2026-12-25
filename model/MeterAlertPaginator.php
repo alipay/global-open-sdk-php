@@ -59,7 +59,7 @@ class MeterAlertPaginator  implements ModelInterface, ArrayAccess, \JsonSerializ
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'totalItems' => 'int32',
+        'totalItems' => 'int64',
         'currentPage' => 'int32',
         'pageSize' => 'int32'
     ];
@@ -70,7 +70,7 @@ class MeterAlertPaginator  implements ModelInterface, ArrayAccess, \JsonSerializ
       * @var boolean[]
       */
     protected static $openAPINullables = [
-        'totalItems' => true,
+        'totalItems' => false,
         'currentPage' => true,
         'pageSize' => true
     ];

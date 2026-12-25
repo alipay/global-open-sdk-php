@@ -4,7 +4,7 @@ namespace Model;
 
 class MeterAlertTriggered
 {
-    /** @var string|null Identifier of the trigger event. */
+    /** @var string|null Identifier of this alert occurrence. */
     public $triggerEventId;
 
     /** @var string|null Identifier of the meter alert. */
@@ -16,10 +16,10 @@ class MeterAlertTriggered
     /** @var int|null Threshold configured for the meter alert. */
     public $threshold;
 
-    /** @var string|null ISO 8601 timestamp of the trigger event. */
+    /** @var string|null ISO 8601 time when the alert triggered. */
     public $triggerTime;
 
-    /** @var MeterAlertTriggeredPayload|null Meter data for the trigger event. */
+    /** @var MeterAlertTriggeredPayload|null Customer and usage details. */
     public $payload;
 
     /** @return string|null */
