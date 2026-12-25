@@ -46,6 +46,7 @@ class Event  implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
+        'usageScenario' => 'string',
         'idempotencyKey' => 'string',
         'eventTimestamp' => 'int',
         'payload' => '\request\model\EventPayload'
@@ -59,6 +60,7 @@ class Event  implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'usageScenario' => null,
         'idempotencyKey' => null,
         'eventTimestamp' => 'int64',
         'payload' => null
@@ -70,6 +72,7 @@ class Event  implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static $openAPINullables = [
+        'usageScenario' => false,
         'idempotencyKey' => false,
         'eventTimestamp' => false,
         'payload' => false
@@ -161,6 +164,7 @@ class Event  implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'usageScenario' => 'usageScenario',
         'idempotencyKey' => 'idempotencyKey',
         'eventTimestamp' => 'eventTimestamp',
         'payload' => 'payload'
@@ -172,6 +176,7 @@ class Event  implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'usageScenario' => 'setUsageScenario',
         'idempotencyKey' => 'setIdempotencyKey',
         'eventTimestamp' => 'setEventTimestamp',
         'payload' => 'setPayload'
@@ -183,6 +188,7 @@ class Event  implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'usageScenario' => 'getUsageScenario',
         'idempotencyKey' => 'getIdempotencyKey',
         'eventTimestamp' => 'getEventTimestamp',
         'payload' => 'getPayload'
@@ -245,6 +251,7 @@ class Event  implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('usageScenario', $data ?? [], null);
         $this->setIfExists('idempotencyKey', $data ?? [], null);
         $this->setIfExists('eventTimestamp', $data ?? [], null);
         $this->setIfExists('payload', $data ?? [], null);
@@ -471,5 +478,17 @@ class Event  implements ModelInterface, ArrayAccess, \JsonSerializable
             ObjectSerializer::sanitizeForSerialization($this),
             JSON_PRETTY_PRINT
         );
+    }
+
+    public function getUsageScenario()
+    {
+        return $this->container['usageScenario'];
+    }
+
+    /** Send SUBSCRIPTION for every event. */
+    public function setUsageScenario($usageScenario)
+    {
+        $this->container['usageScenario'] = $usageScenario;
+        return $this;
     }
 }
