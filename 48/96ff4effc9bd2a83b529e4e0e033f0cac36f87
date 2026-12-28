@@ -1,0 +1,37 @@
+model/AccountRiskCustomer.php
+  s_d3d3450b07fecf::t_ffb6e520333291 1-534
+model/AccountRiskEnv.php
+  s_d3d3450b07fecf::t_e46022edc520b1 1-472
+model/AccountRiskSignal.php
+  s_d3d3450b07fecf::t_f0dddaedcc4595 1-472
+model/MerchantSubscriptionInfo.php
+  s_d3d3450b07fecf::t_f4d86c4c5295e8 50-54,65-69,78-82,171-175,184-188,197-201,262-265,334-429
+request/agentic/AlipayCreateAuthenticationSessionRequest.php
+  s_d3d3450b07fecf::t_8342cc10dcc152 603
+request/agentic/AlipayCreateBindingSessionRequest.php
+  s_d3d3450b07fecf::t_a61138e1e4d699 600
+request/risk/AlipayRiskAccountDecideRequest.php
+  s_d3d3450b07fecf::t_7e4e56e91ab18c 1-504
+request/risk/AlipayRiskSendAccountResultRequest.php
+  s_d3d3450b07fecf::t_7d1387dd01bbdd 1-442
+response/risk/AlipayRiskAccountDecideResponse.php
+  s_d3d3450b07fecf::t_b8ab21c2711a82 1-472
+response/risk/AlipayRiskSendAccountResultResponse.php
+  s_d3d3450b07fecf::t_91196cbb543664 1-410
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "4896ff4effc9bd2a83b529e4e0e033f0cac36f87",
+  "prompts": {},
+  "sessions": {
+    "s_d3d3450b07fecf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ba67-fdc1-7882-aad0-9c4228c22378",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
