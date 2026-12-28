@@ -47,7 +47,11 @@ class MerchantSubscriptionInfo  implements ModelInterface, ArrayAccess, \JsonSer
       * @var string[]
       */
     protected static $openAPITypes = [
-        'periodRule' => '\Model\PeriodRule'
+        'periodRule' => '\Model\PeriodRule',
+        'isAuthorizationAndPay' => 'bool',
+        'singleAmount' => '\Model\Amount',
+        'totalAmount' => '\Model\Amount',
+        'totalPaymentTime' => 'int'
     ];
 
     /**
@@ -58,7 +62,11 @@ class MerchantSubscriptionInfo  implements ModelInterface, ArrayAccess, \JsonSer
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'periodRule' => null
+        'periodRule' => null,
+        'isAuthorizationAndPay' => null,
+        'singleAmount' => null,
+        'totalAmount' => null,
+        'totalPaymentTime' => null
     ];
 
     /**
@@ -67,7 +75,11 @@ class MerchantSubscriptionInfo  implements ModelInterface, ArrayAccess, \JsonSer
       * @var boolean[]
       */
     protected static $openAPINullables = [
-        'periodRule' => false
+        'periodRule' => false,
+        'isAuthorizationAndPay' => false,
+        'singleAmount' => false,
+        'totalAmount' => false,
+        'totalPaymentTime' => true
     ];
 
     /**
@@ -156,7 +168,11 @@ class MerchantSubscriptionInfo  implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $attributeMap = [
-        'periodRule' => 'periodRule'
+        'periodRule' => 'periodRule',
+        'isAuthorizationAndPay' => 'isAuthorizationAndPay',
+        'singleAmount' => 'singleAmount',
+        'totalAmount' => 'totalAmount',
+        'totalPaymentTime' => 'totalPaymentTime'
     ];
 
     /**
@@ -165,7 +181,11 @@ class MerchantSubscriptionInfo  implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $setters = [
-        'periodRule' => 'setPeriodRule'
+        'periodRule' => 'setPeriodRule',
+        'isAuthorizationAndPay' => 'setIsAuthorizationAndPay',
+        'singleAmount' => 'setSingleAmount',
+        'totalAmount' => 'setTotalAmount',
+        'totalPaymentTime' => 'setTotalPaymentTime'
     ];
 
     /**
@@ -174,7 +194,11 @@ class MerchantSubscriptionInfo  implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $getters = [
-        'periodRule' => 'getPeriodRule'
+        'periodRule' => 'getPeriodRule',
+        'isAuthorizationAndPay' => 'getIsAuthorizationAndPay',
+        'singleAmount' => 'getSingleAmount',
+        'totalAmount' => 'getTotalAmount',
+        'totalPaymentTime' => 'getTotalPaymentTime'
     ];
 
     /**
@@ -235,6 +259,10 @@ class MerchantSubscriptionInfo  implements ModelInterface, ArrayAccess, \JsonSer
     public function __construct(?array $data = null)
     {
         $this->setIfExists('periodRule', $data ?? [], null);
+        $this->setIfExists('isAuthorizationAndPay', $data ?? [], null);
+        $this->setIfExists('singleAmount', $data ?? [], null);
+        $this->setIfExists('totalAmount', $data ?? [], null);
+        $this->setIfExists('totalPaymentTime', $data ?? [], null);
 
             }
 
@@ -300,6 +328,102 @@ class MerchantSubscriptionInfo  implements ModelInterface, ArrayAccess, \JsonSer
     public function setPeriodRule($periodRule)
     {
         $this->container['periodRule'] = $periodRule;
+
+        return $this;
+    }
+
+    /**
+     * Gets isAuthorizationAndPay
+     *
+     * @return bool|null
+     */
+    public function getIsAuthorizationAndPay()
+    {
+        return $this->container['isAuthorizationAndPay'];
+    }
+
+    /**
+     * Sets isAuthorizationAndPay
+     *
+     * @param bool|null $isAuthorizationAndPay Set to true for AlipayCN authorization and payment. In this case, singleAmount, periodRule and agreementInfo.authState are required.
+     *
+     * @return self
+     */
+    public function setIsAuthorizationAndPay($isAuthorizationAndPay)
+    {
+        $this->container['isAuthorizationAndPay'] = $isAuthorizationAndPay;
+
+        return $this;
+    }
+
+    /**
+     * Gets singleAmount
+     *
+     * @return \model\Amount|null
+     */
+    public function getSingleAmount()
+    {
+        return $this->container['singleAmount'];
+    }
+
+    /**
+     * Sets singleAmount
+     *
+     * @param \model\Amount|null $singleAmount singleAmount
+     *
+     * @return self
+     */
+    public function setSingleAmount($singleAmount)
+    {
+        $this->container['singleAmount'] = $singleAmount;
+
+        return $this;
+    }
+
+    /**
+     * Gets totalAmount
+     *
+     * @return \model\Amount|null
+     */
+    public function getTotalAmount()
+    {
+        return $this->container['totalAmount'];
+    }
+
+    /**
+     * Sets totalAmount
+     *
+     * @param \model\Amount|null $totalAmount totalAmount
+     *
+     * @return self
+     */
+    public function setTotalAmount($totalAmount)
+    {
+        $this->container['totalAmount'] = $totalAmount;
+
+        return $this;
+    }
+
+    /**
+     * Gets totalPaymentTime
+     *
+     * @return int|null
+     */
+    public function getTotalPaymentTime()
+    {
+        return $this->container['totalPaymentTime'];
+    }
+
+    /**
+     * Sets totalPaymentTime
+     *
+     * @param int|null $totalPaymentTime Maximum number of payments under the agreement. Omit for no limit.
+     *
+     * @return self
+     */
+    public function setTotalPaymentTime($totalPaymentTime)
+    {
+        $this->container['totalPaymentTime'] = $totalPaymentTime;
 
         return $this;
     }
