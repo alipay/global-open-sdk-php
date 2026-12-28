@@ -597,7 +597,7 @@ class AlipayCreateBindingSessionRequest   extends AlipayRequest  implements Mode
     /**
      * Sets userRegion
      *
-     * @param string|null $userRegion User country or region as an ISO 3166-1 alpha-2 two-letter code. Required only for Visa CARD binding; omit it for other channels. Maximum length: 2 characters.
+     * @param string|null $userRegion User country or region as an uppercase ISO 3166-1 alpha-2 code. Required for all CARD bindings. Optional for wallet bindings. Maximum length: 2 characters.
      *
      * @return self
      */
