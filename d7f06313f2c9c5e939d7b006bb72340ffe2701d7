@@ -1,0 +1,42 @@
+model/InlineCreatedSubscription.php
+  h_1d8ed0d44d1cfd 1-844
+model/InlineCreatedSubscriptionItem.php
+  h_1d8ed0d44d1cfd 1-472
+model/InlinePaySubscription.php
+  h_1d8ed0d44d1cfd 1-923
+model/InlineSubscriptionAddress.php
+  h_1d8ed0d44d1cfd 1-625
+model/InlineSubscriptionCustomerDetails.php
+  h_1d8ed0d44d1cfd 1-441
+model/InlineSubscriptionPriceItem.php
+  h_1d8ed0d44d1cfd 1-482
+model/InlineSubscriptionTrialSettings.php
+  h_1d8ed0d44d1cfd 1-461
+model/SubscriptionRetryConfig.php
+  h_1d8ed0d44d1cfd 1-544
+model/SubscriptionRetryGroup.php
+  h_1d8ed0d44d1cfd 1-441
+request/billing/AlipaySubscriptionSettingsInquireRetrySettingRequest.php
+  h_1d8ed0d44d1cfd 1-346
+request/billing/AlipaySubscriptionSettingsUpdateRetrySettingRequest.php
+  h_1d8ed0d44d1cfd 1-411
+request/pay/AlipayPayRequest.php
+  h_1d8ed0d44d1cfd 81-82,125-126,167-168,289-290,331-332,373-374,467,1329-1352
+response/billing/AlipaySubscriptionSettingsInquireRetrySettingResponse.php
+  h_1d8ed0d44d1cfd 1-472
+response/billing/AlipaySubscriptionSettingsUpdateRetrySettingResponse.php
+  h_1d8ed0d44d1cfd 1-472
+response/pay/AlipayPayResponse.php
+  h_1d8ed0d44d1cfd 80-82,124-126,166-168,288-290,330-332,372-374,466-467,1283-1330
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d7f06313f2c9c5e939d7b006bb72340ffe2701d7",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
