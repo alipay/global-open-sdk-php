@@ -1,0 +1,21 @@
+README.md
+  s_ecead30efc7c53::t_5f33b2bb245a41 3
+client/SdkVersion.php
+  s_ecead30efc7c53::t_202d6d0086062a 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "27e448ce77991f557d14c0b3aee134638b540df4",
+  "prompts": {},
+  "sessions": {
+    "s_ecead30efc7c53": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29653-c0cd-74b0-9786-d6f09d4eafd8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
