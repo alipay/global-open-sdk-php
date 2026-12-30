@@ -6,6 +6,12 @@ class ErrorEvent
 {
     public $errorCode;
     public $idempotencyKey;
+    /**
+     * The optional original event time in ISO 8601 UTC format with second precision,
+     * for example 2026-12-30T06:00:00Z. Omitted if the time is missing or cannot be parsed.
+     *
+     * @var string|null
+     */
     public $eventTimestamp;
     public $payload;
 
@@ -42,7 +48,7 @@ class ErrorEvent
     }
 
     /**
-     * @return mixed
+     * @return string|null
      */
     public function getEventTimestamp()
     {
@@ -50,7 +56,7 @@ class ErrorEvent
     }
 
     /**
-     * @param mixed $eventTimestamp
+     * @param string|null $eventTimestamp
      */
     public function setEventTimestamp($eventTimestamp): void
     {
