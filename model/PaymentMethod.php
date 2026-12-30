@@ -313,6 +313,9 @@ class PaymentMethod  implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['paymentMethodType'] === null) {
+            $invalidProperties[] = "'paymentMethodType' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -341,7 +344,7 @@ class PaymentMethod  implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets paymentMethodType
      *
-     * @param string|null $paymentMethodType The payment method type that is included in payment method options. By specifying the value of this parameter, you can receive the cashier URL of the specified payment method returned by Alipay. See Payment methods to check the valid values.  More information:  Maximum length: 64 characters
+     * @param string $paymentMethodType The payment method type that is included in payment method options. By specifying the value of this parameter, you can receive the cashier URL of the specified payment method returned by Alipay. See Payment methods to check the valid values.  More information:  Maximum length: 64 characters
      *
      * @return self
      */
